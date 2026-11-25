@@ -1270,6 +1270,18 @@
         .folder-pick-status.ok { color:var(--correct-color); }
         .folder-pick-status.err { color:var(--incorrect-color); }
 
+        /* Ventana de Ajustes simplificada */
+        .settings-card { background: rgba(128,128,128,0.1); padding: 14px; border-radius: 14px; margin-bottom: 12px; }
+        .settings-card h4 { text-align:left; font-size:0.9rem; color: var(--secondary); margin-bottom:10px; }
+        .settings-help { font-size:0.74rem; color: var(--text-muted); line-height:1.4; margin:0 0 4px; }
+        .diff-seg { display:grid; grid-template-columns: repeat(4, 1fr); gap:6px; }
+        .diff-seg button { width:100%; padding:10px 4px; min-height:44px; border-radius:12px; border:1px solid var(--border-color); background:transparent; color:var(--text-main); font-size:0.85rem; font-weight:700; }
+        .diff-seg button.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+        .settings-row { display:flex; justify-content:space-between; align-items:center; width:100%; padding:12px 14px; margin-top:6px; border-radius:12px; border:1px solid var(--border-color); background:transparent; color:var(--text-main); font-size:0.92rem; font-weight:600; text-align:left; }
+        .settings-row:hover { background: rgba(128,128,128,0.12); }
+        .settings-page details summary { outline:none; }
+        @media (max-width: 420px) { .diff-seg { grid-template-columns: repeat(2, 1fr); } }
+
         /* TARJETAS DE CATEGORÍA DE CANCIÓN — reemplazan los <select> de los
            3 minijuegos de "Adivina la Canción" (YouTube/Local/Drive) por
            tarjetas clicables que también se reflejan en el proyector, para
@@ -1438,7 +1450,7 @@
     <div id="streakBanner"><span id="streakBannerText"></span></div>
 
     <div style="position: fixed; bottom: 12px; right: 24px; font-size: 0.75rem; color: var(--text-muted); opacity: 0.8; font-weight: 400; letter-spacing: 0.3px; z-index: 5000;">
-        © 2026 Fernando Ros • <span onclick="document.getElementById('changelogModal').style.display='block'" style="cursor:pointer; text-decoration:underline; font-weight:500; color:var(--secondary);">Versión 7.14.1</span>
+        © 2026 Fernando Ros • <span onclick="document.getElementById('changelogModal').style.display='block'" style="cursor:pointer; text-decoration:underline; font-weight:500; color:var(--secondary);">Versión 7.15.0</span>
     </div>
 
     <!-- Indicador LED discreto de "Modo fácil" — solo visible para el
@@ -1447,8 +1459,8 @@
          y en una esquina propia para no competir con el resto de la UI. -->
     <div id="currentTurnChip" title="Equipo que tiene el turno ahora mismo"></div>
 
-    <div id="easyModeIndicator" style="display:none; align-items:center; gap:6px; position: fixed; top: 12px; left: 16px; font-size: 0.72rem; color: var(--text-muted); opacity: 0.85; font-weight: 500; letter-spacing: 0.3px; z-index: 9500; background: rgba(0,0,0,0.0);" title="Modo fácil activado: solo preguntas marcadas como Fácil (hoja Preguntas y hoja Opción múltiple)">
-        <span style="width:8px; height:8px; border-radius:50%; background:#30d158; box-shadow:0 0 6px rgba(48,209,88,0.75); display:inline-block; animation: easyLedPulse 2.2s ease-in-out infinite;"></span> Modo fácil
+    <div id="easyModeIndicator" style="display:none; align-items:center; gap:6px; position: fixed; top: 12px; left: 16px; font-size: 0.72rem; color: var(--text-muted); opacity: 0.85; font-weight: 500; letter-spacing: 0.3px; z-index: 9500; background: rgba(0,0,0,0.0);" title="Filtro de dificultad de las preguntas activo (se cambia en Ajustes)">
+        <span style="width:8px; height:8px; border-radius:50%; background:#30d158; box-shadow:0 0 6px rgba(48,209,88,0.75); display:inline-block; animation: easyLedPulse 2.2s ease-in-out infinite;"></span> <span id="easyModeLabel">Dificultad</span>
     </div>
 
     <!-- Toggle "Modo Caos" — esquina superior derecha, solo para el
@@ -1486,6 +1498,14 @@
             <button onclick="document.getElementById('changelogModal').style.display='none'" style="background:none; border:none; color:var(--text-main); font-size:1.6rem; padding:0; width:auto;">×</button>
         </div>
         <div>
+            <div class="changelog-version">
+                <h4><strong>v7.15.0 – Ajustes simplificados y dificultad por niveles</strong></h4>
+                <ul>
+                    <li><strong>Ventana de Ajustes simplificada:</strong> la página principal solo trae lo que se activa de un toque (dificultad, sonido, dado, tema claro/oscuro, proyector). Lo demás (puntuaciones y rachas, tiempos y puntos de minijuegos, base de datos y Excel local) vive en subpáginas a las que se entra con un clic en su título. Todo se guarda solo, y la ventana se cierra al hacer clic fuera o con Escape.</li>
+                    <li><strong>Dificultad por niveles</strong> (sustituye al "Modo fácil"): Fácil (solo las marcadas Fácil), Intermedia (fáciles e intermedias), Difícil (todas) y Extremo (solo las marcadas Difícil). Se aplica a las preguntas y a Opción múltiple, en cualquier momento de la partida. Las partidas guardadas con "Modo fácil" pasan a Fácil.</li>
+                    <li><strong>Adivina la Canción (Local) y (Drive) desactivadas:</strong> sus botones ya no aparecen en Pruebas especiales, pero todo su código se conserva por si se quieren reactivar.</li>
+                </ul>
+            </div>
             <div class="changelog-version">
                 <h4><strong>v7.14.1 – Colores del logo y logo más grande</strong></h4>
                 <ul>
@@ -1845,7 +1865,7 @@
     
    <div id="infoModal" style="display: none; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--surface); padding: 28px; border-radius: 20px; border: 1px solid var(--border-color); animation: modalPop 0.22s cubic-bezier(0.4,0,0.2,1); z-index: 10000; width: 90%; max-width: 340px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
     <p style="color: var(--primary); font-weight: 700; margin-bottom: 6px; font-size: 1.5rem;">Trivia Cultural</p>
-    <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 20px;">Versión 7.14.1</p>
+    <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 20px;">Versión 7.15.0</p>
     <p style="margin-bottom: 8px; font-size: 0.95rem; font-weight: 600;">Desarrollado por Fernando Ros</p>
     <p style="margin-bottom: 20px; font-size: 0.9rem;">
         <a href="mailto:rosfernando@gmail.com" style="color: var(--primary); text-decoration: none; display:inline-flex; align-items:center; gap:5px;">
@@ -1978,61 +1998,72 @@
          Sincronizado con `config` vía syncSettingsFormToConfig() /
          applySettingsFormToConfig().
          ════════════════════════════════════════════════════════════ -->
-    <div id="settingsModal" style="display: none; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--surface); padding: 25px; border-radius: 20px; border: 1px solid var(--border-color); animation: modalPop 0.22s cubic-bezier(0.4,0,0.2,1); z-index: 9999; width: 90%; max-width: 600px; max-height: 85vh; overflow-y: auto;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
-            <h3 style="color: var(--secondary); margin:0; font-size: 1.1rem; font-weight:700;">Ajustes técnicos</h3>
-            <button onclick="toggleSettingsModal()" style="background:none; border:none; color:var(--text-main); cursor:pointer; font-size:1.6rem; width:auto; padding:0;">×</button>
+    <div id="settingsModalOverlay" onclick="closeSettingsModal()" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:9998;"></div>
+    <div id="settingsModal" style="display: none; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--surface); padding: 22px; border-radius: 20px; border: 1px solid var(--border-color); animation: modalPop 0.22s cubic-bezier(0.4,0,0.2,1); z-index: 9999; width: 92%; max-width: 560px; max-height: 86vh; overflow-y: auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+            <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                <button id="settingsBackBtn" onclick="settingsGo('main')" title="Volver a Ajustes" style="display:none; width:auto; min-height:0; padding:4px 12px; border-radius:100px; background:rgba(128,128,128,0.15); border:1px solid var(--border-color); color:var(--text-main); font-size:0.85rem; font-weight:700;">← Ajustes</button>
+                <h3 id="settingsTitle" style="color: var(--secondary); margin:0; font-size: 1.1rem; font-weight:700; text-align:left;">Ajustes</h3>
+            </div>
+            <button onclick="closeSettingsModal()" title="Cerrar" style="background:none; border:none; color:var(--text-main); cursor:pointer; font-size:1.6rem; width:auto; padding:0;">×</button>
         </div>
-        
-        <div class="settings-grid">
-          <div style="background: rgba(128,128,128,0.1); padding: 12px; border-radius: 12px;">
-                <h4 style="text-align:left; font-size:0.9rem; color: var(--secondary); margin-bottom:8px;">1. Base de datos</h4>
-                <div class="setup-group" style="margin-bottom:10px;">
-                    <a href="https://docs.google.com/spreadsheets/d/1oMRc68kyfT7zA-pRNHMTB6IEjPFPiOzFkuiVbdrzvUY/edit?gid=1587594051#gid=1587594051" target="_blank" style="color: var(--secondary); text-decoration: none; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; font-weight: 500;">
-                        <span class="material-symbols-outlined" style="font-size:1.1rem;">table_chart</span> Abrir Google Sheets del juego
-                    </a>
+
+        <!-- ── PÁGINA PRINCIPAL: solo lo que se activa de un toque ── -->
+        <div id="settingsPage-main" class="settings-page">
+            <div class="settings-card">
+                <h4>Dificultad de las preguntas</h4>
+                <div id="difficultySeg" class="diff-seg">
+                    <button type="button" data-level="facil" onclick="setDifficultyLevel('facil')">Fácil</button>
+                    <button type="button" data-level="intermedia" onclick="setDifficultyLevel('intermedia')">Intermedia</button>
+                    <button type="button" data-level="dificil" onclick="setDifficultyLevel('dificil')">Difícil</button>
+                    <button type="button" data-level="extremo" onclick="setDifficultyLevel('extremo')">Extremo</button>
                 </div>
-                <div style="margin-bottom:10px;">
-                    <button type="button" onclick="forceReloadSheetData()" style="width:auto; background:rgba(128,128,128,0.15); border:1px solid var(--border-color); border-radius:8px; padding:8px 12px; font-size:0.82rem; font-weight:600; color:var(--text-main); display:inline-flex; align-items:center; gap:6px;">
-                        <span class="material-symbols-outlined" style="font-size:1rem;">refresh</span> Forzar recarga desde Google Sheets
-                    </button>
-                    <p style="font-size:0.68rem; color:var(--text-muted); line-height:1.4; margin:6px 0 0;">Usa esto si acabas de editar el Sheet (por ejemplo, la columna Dificultad) y el juego no refleja el cambio: los datos se cachean hasta 24h y no se recargan solos mientras la pestaña sigue abierta. Después de recargar, inicia <strong>Nueva partida</strong> para que se aplique.</p>
-                </div>
-                <div style="border-top:1px solid var(--border-color); padding-top:10px;">
-                    <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px; font-weight:600;">📂 Sin internet — cargar Excel desde el PC</p>
-                    <p style="font-size:0.72rem; color:var(--text-muted); margin-bottom:8px; line-height:1.4;">Exporta el Google Sheet como <strong>.xlsx</strong> y cárgalo aquí. Se usará en lugar de la conexión online.</p>
-                    <label for="localExcelInput" style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; background:rgba(128,128,128,0.15); border:1px solid var(--border-color); border-radius:8px; padding:8px 12px; font-size:0.82rem; font-weight:600; color:var(--text-main); transition:background 0.2s;">
-                        <span class="material-symbols-outlined" style="font-size:1rem;">upload_file</span> Seleccionar archivo Excel (.xlsx)
-                    </label>
-                    <input type="file" id="localExcelInput" accept=".xlsx,.xls" style="display:none;" onchange="loadLocalExcel(event)">
-                    <div id="localExcelStatus" style="margin-top:6px; font-size:0.75rem; color:var(--text-muted);"></div>
-                </div>
+                <p id="difficultyHelp" class="settings-help" style="margin-top:8px;"></p>
+                <p class="settings-help">Se aplica desde la siguiente pregunta, en cualquier momento de la partida.</p>
             </div>
 
-            <div style="background: rgba(128,128,128,0.1); padding: 12px; border-radius: 12px;">
-                <h4 style="text-align:left; font-size:0.9rem; color: var(--secondary); margin-bottom:8px;">Dificultad de las preguntas</h4>
-                <div class="toggle-row" style="margin-bottom:6px;">
-                    <label class="switch">
-                        <input type="checkbox" id="setEasyMode" onchange="config.easyMode=this.checked; persistNow(true); updateEasyModeIndicator(); refreshEasyModeLive();">
-                        <span class="slider"></span>
-                    </label>
-                    <span>Modo fácil</span>
+            <div class="settings-card">
+                <h4>Preferencias</h4>
+                <div class="toggle-row" style="margin-bottom:10px;">
+                    <label class="switch"><input type="checkbox" id="setSoundEnabled" checked onchange="config.soundEnabled=this.checked; persistNow();"><span class="slider"></span></label>
+                    <span>Efectos de sonido</span>
                 </div>
-                <p style="font-size:0.72rem; color:var(--text-muted); line-height:1.4; margin:0;">Filtra la hoja "Preguntas" (columna D) y la hoja "Opción múltiple" (columna "Dificultad") para usar solo preguntas marcadas "Fácil"; las demás no salen mientras esté activo. <strong>Se puede activar o desactivar en cualquier momento de la partida</strong> — el efecto se nota desde la siguiente pregunta que se reparta, sin perder progreso ni reiniciar nada.</p>
-            </div>
-
-            <div style="background: rgba(128,128,128,0.1); padding: 12px; border-radius: 12px;">
-                <h4 style="text-align:left; font-size:0.9rem; color: var(--secondary); margin-bottom:8px;">Tablero</h4>
-                <div class="toggle-row" style="margin-bottom:6px;">
-                    <label class="switch">
-                        <input type="checkbox" id="setDiceEnabled" checked onchange="config.diceEnabled=this.checked; persistNow(true); updateDiceVisibility(); Presentation.broadcast('DICE_TOGGLE', { diceEnabled: config.diceEnabled });">
-                        <span class="slider"></span>
-                    </label>
+                <div class="toggle-row" style="margin-bottom:10px;">
+                    <label class="switch"><input type="checkbox" id="setDiceEnabled" checked onchange="config.diceEnabled=this.checked; persistNow(true); updateDiceVisibility(); Presentation.broadcast('DICE_TOGGLE', { diceEnabled: config.diceEnabled });"><span class="slider"></span></label>
                     <span>Dado de categoría aleatoria</span>
                 </div>
-                <p style="font-size:0.72rem; color:var(--text-muted); line-height:1.4; margin:0;">Si lo desactivas, se oculta el dado del tablero (moderador y proyector). La tarjeta "Pregunta aleatoria" sigue disponible igualmente.</p>
+                <div class="toggle-row" style="margin-bottom:12px;">
+                    <label class="switch"><input type="checkbox" id="setLightMode" onchange="setLightModeFromToggle(this.checked)"><span class="slider"></span></label>
+                    <span>Modo claro</span>
+                </div>
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                    <button class="theme-swatch" data-theme="tv_dark"  onclick="applyTheme('tv_dark')"  title="TV Oscuro" style="background:#111119; border-color:#f5c542;"></button>
+                    <button class="theme-swatch" data-theme="tv_light" onclick="applyTheme('tv_light')" title="TV Claro"  style="background:#f7f3e8; border-color:#c98a00;"></button>
+                    <button class="theme-swatch" data-theme="millionaire_dark"  onclick="applyTheme('millionaire_dark')"  title="Neón Azul Oscuro" style="background:radial-gradient(circle at 35% 30%, #1450b0, #030b1f); border-color:#f4c542;"></button>
+                    <button class="theme-swatch" data-theme="millionaire_light" onclick="applyTheme('millionaire_light')" title="Neón Azul Claro"  style="background:radial-gradient(circle at 35% 30%, #eaf2ff, #b8d4ff); border-color:#c9960c;"></button>
+                    <span style="font-size:0.8rem; color:var(--text-muted); margin-left:4px; flex:1;">Tema · modo <span id="currentThemeLabel">oscuro</span></span>
+                </div>
             </div>
 
+            <div class="settings-card">
+                <h4>Proyector</h4>
+                <p id="settingsProjectorStatus" class="settings-help" style="margin-bottom:8px;">Sin proyector conectado.</p>
+                <button class="btn-secondary" style="display:flex; align-items:center; justify-content:center; gap:8px;" onclick="Presentation.connect()">
+                    <svg class="lucide-icon icon-cast" viewBox="0 0 24 24"><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M2 12a9 9 0 0 1 8 8"/><path d="M2 16a5 5 0 0 1 4 4"/><line x1="2" x2="2.01" y1="20" y2="20"/></svg> Abrir / reconectar ventana del proyector
+                </button>
+            </div>
+
+            <div class="settings-card">
+                <h4>Más ajustes</h4>
+                <button type="button" class="settings-row" onclick="settingsGo('scores')"><span>Puntuaciones y rachas</span><span>›</span></button>
+                <button type="button" class="settings-row" onclick="settingsGo('mini')"><span>Minijuegos: tiempos y puntos</span><span>›</span></button>
+                <button type="button" class="settings-row" onclick="settingsGo('db')"><span>Base de datos y Excel local</span><span>›</span></button>
+                <button type="button" class="settings-row" onclick="toggleSettingsModal(); setTimeout(showAppInfo, 150);"><span>Información y versiones</span><span>›</span></button>
+            </div>
+        </div>
+
+        <!-- ── SUBPÁGINAS (cada una abre solo su grupo de ajustes; se guardan al volver o cerrar) ── -->
+        <div id="settingsPage-scores" class="settings-page" style="display:none;">
             <div style="background: rgba(128,128,128,0.1); padding: 12px; border-radius: 12px;">
                 <h4 style="text-align:left; font-size:0.9rem; color:var(--correct-color); margin-bottom:8px;">2. Sistema de puntuaciones</h4>
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
@@ -2066,8 +2097,9 @@
                     </div>
                 </div>
             </div>
-
-           <div style="background: rgba(128,128,128,0.1); padding: 12px; border-radius: 12px;">
+        </div>
+        <div id="settingsPage-mini" class="settings-page" style="display:none;">
+            <div style="background: rgba(128,128,128,0.1); padding: 12px; border-radius: 12px;">
                 <h4 style="text-align:left; font-size:0.9rem; color: var(--text-main); margin-bottom:12px;">3. Ajustes por Minijuego</h4>
                 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
                     
@@ -2115,9 +2147,9 @@
                         <div class="setup-group" style="margin-bottom:8px;"><label>Tiempo máx. por canción (s)</label><input type="number" id="setTimeCancionMax" min="10"></div>
                         <div class="setup-group" style="margin-bottom:8px;"><label>Saltar intro al reproducir (s) — solo YouTube</label><input type="number" id="setCancionStartOffset" min="0"></div>
                         <p style="font-size:0.68rem; color:var(--text-muted); line-height:1.4; margin:0 0 8px;">Arranca cada canción ese número de segundos, saltando la intro para caer más cerca del estribillo (aproximado, no exacto). Con el botón "+10s" durante el juego puedes adelantar más si hace falta.</p>
-                        <div class="toggle-row" style="margin:6px 0 6px;"><label class="switch"><input type="checkbox" id="setCancionSkipIntro" checked><span class="slider"></span></label><span>Saltar silencio / intro muy suave (Local y Drive)</span></div>
+                        <details style="margin:6px 0 8px;"><summary style="cursor:pointer; font-size:0.78rem; color:var(--secondary);">Variante Local (desactivada): saltar silencio / intro</summary><div class="toggle-row" style="margin:6px 0 6px;"><label class="switch"><input type="checkbox" id="setCancionSkipIntro" checked><span class="slider"></span></label><span>Saltar silencio / intro muy suave (Local y Drive)</span></div>
                         <div class="setup-group" style="margin-bottom:8px;"><label>Salto máximo por detección (s)</label><input type="number" id="setCancionSkipIntroMax" min="3"></div>
-                        <p style="font-size:0.68rem; color:var(--text-muted); line-height:1.4; margin:0 0 8px;">Analiza cada canción al cargarla y empieza a reproducirla cuando suena con fuerza (en proporción al volumen de esa canción), saltando el silencio o la intro casi inaudible. Si no encuentra un punto claro o queda más allá del máximo, suena desde el inicio. No afecta a los cronómetros ni al puntaje.</p>
+                        <p style="font-size:0.68rem; color:var(--text-muted); line-height:1.4; margin:0 0 8px;">Analiza cada canción al cargarla y empieza a reproducirla cuando suena con fuerza (en proporción al volumen de esa canción), saltando el silencio o la intro casi inaudible. Si no encuentra un punto claro o queda más allá del máximo, suena desde el inicio. No afecta a los cronómetros ni al puntaje.</p></details>
                         <div class="setup-group" style="margin-bottom:8px; display:flex; gap:6px;"><input type="number" id="setPtsCancionMax" title="Pts máx (primeros 6s)" placeholder="Pts máx"><input type="number" id="setPtsCancionMin" title="Pts mín (justo antes del límite)" placeholder="Pts mín"></div>
                         <p style="font-size:0.68rem; color:var(--text-muted); line-height:1.4; margin:0 0 8px;">Puntaje: máx. en los primeros 10s, baja poco a poco hasta el mínimo cerca del límite, y 0 si se agota el tiempo sin acertar.</p>
                         <div class="setup-group" style="margin-bottom:0;">
@@ -2125,7 +2157,7 @@
                             <input type="text" id="setYtApiKey" placeholder="AIza…" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--border-color); background:transparent; color:var(--text-main); font-size:0.85rem;">
                         </div>
                         <p style="font-size:0.68rem; color:var(--text-muted); line-height:1.4; margin:6px 0 0;">Ya viene con una clave incrustada por defecto — solo cámbiala si quieres usar la tuya propia. Gratis, sin login: se saca en <a href="https://console.cloud.google.com/" target="_blank" style="color:#ec4899;">Google Cloud Console</a> activando "YouTube Data API v3". Restríngela por dominio para mayor seguridad. Las playlists se configuran en la hoja "Canciones" del Google Sheet (columnas Categoría y Playlist).</p>
-                        <div class="setup-group" style="margin:12px 0 0; padding-top:12px; border-top:1px dashed var(--border-color);">
+                        <details style="margin:10px 0 0;"><summary style="cursor:pointer; font-size:0.78rem; color:var(--secondary);">Variante Drive (desactivada): API key y carpeta</summary><div class="setup-group" style="margin:12px 0 0; padding-top:12px; border-top:1px dashed var(--border-color);">
                             <label>API key de Google Drive (para Adivina la Canción — Drive ☁️)</label>
                             <input type="text" id="setDriveApiKey" placeholder="AIza…" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--border-color); background:transparent; color:var(--text-main); font-size:0.85rem;">
                         </div>
@@ -2133,62 +2165,34 @@
                             <label>Carpeta principal de Drive (ID o enlace)</label>
                             <input type="text" id="setDriveParentFolderId" placeholder="https://drive.google.com/drive/folders/…" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--border-color); background:transparent; color:var(--text-main); font-size:0.85rem;">
                         </div>
-                        <p style="font-size:0.68rem; color:var(--text-muted); line-height:1.4; margin:6px 0 0;">A diferencia de la de YouTube, esta API key NO trae valor por defecto — da acceso a tus propios archivos de Drive. Sácala en <a href="https://console.cloud.google.com/" target="_blank" style="color:#0891b2;">Google Cloud Console</a> activando "Google Drive API" (mismo proyecto donde ya activaste la de YouTube, si quieres). Pega el enlace o ID de UNA carpeta principal — sus subcarpetas (ej. "80s", "Disney") se detectan solas como categorías, sin tocar el Google Sheet. Esa carpeta (o al menos sus subcarpetas) debe estar compartida como "Cualquiera con el enlace puede ver".</p>
+                        <p style="font-size:0.68rem; color:var(--text-muted); line-height:1.4; margin:6px 0 0;">A diferencia de la de YouTube, esta API key NO trae valor por defecto — da acceso a tus propios archivos de Drive. Sácala en <a href="https://console.cloud.google.com/" target="_blank" style="color:#0891b2;">Google Cloud Console</a> activando "Google Drive API" (mismo proyecto donde ya activaste la de YouTube, si quieres). Pega el enlace o ID de UNA carpeta principal — sus subcarpetas (ej. "80s", "Disney") se detectan solas como categorías, sin tocar el Google Sheet. Esa carpeta (o al menos sus subcarpetas) debe estar compartida como "Cualquiera con el enlace puede ver".</p></details>
                     </div>
                 </div>
             </div>
         </div>
-        <div style="margin-top:20px; padding-top:18px; border-top:1px solid var(--border-color);">
-            <p style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:10px; font-weight:600;">Tema de color</p>
-            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-                <button class="theme-swatch" data-theme="tv_dark"  onclick="applyTheme('tv_dark')"  title="TV Oscuro" style="background:#111119; border-color:#f5c542;"></button>
-                <button class="theme-swatch" data-theme="tv_light" onclick="applyTheme('tv_light')" title="TV Claro"  style="background:#f7f3e8; border-color:#c98a00;"></button>
-                <button class="theme-swatch" data-theme="millionaire_dark"  onclick="applyTheme('millionaire_dark')"  title="Neón Azul Oscuro" style="background:radial-gradient(circle at 35% 30%, #1450b0, #030b1f); border-color:#f4c542;"></button>
-                <button class="theme-swatch" data-theme="millionaire_light" onclick="applyTheme('millionaire_light')" title="Neón Azul Claro"  style="background:radial-gradient(circle at 35% 30%, #eaf2ff, #b8d4ff); border-color:#c9960c;"></button>
-                <span style="font-size:0.8rem; color:var(--text-muted); margin-left:4px; flex:1;">· Modo <span id="currentThemeLabel">oscuro</span></span>
-            </div>
-            <!-- Toggle claro/oscuro integrado en ajustes -->
-            <div style="margin-top:12px;">
-                <div class="toggle-row">
-                    <label class="switch">
-                        <input type="checkbox" id="setLightMode" onchange="setLightModeFromToggle(this.checked)">
-                        <span class="slider"></span>
-                    </label>
-                    <span>Modo claro</span>
+        <div id="settingsPage-db" class="settings-page" style="display:none;">
+            <div style="background: rgba(128,128,128,0.1); padding: 12px; border-radius: 12px;">
+                <h4 style="text-align:left; font-size:0.9rem; color: var(--secondary); margin-bottom:8px;">1. Base de datos</h4>
+                <div class="setup-group" style="margin-bottom:10px;">
+                    <a href="https://docs.google.com/spreadsheets/d/1oMRc68kyfT7zA-pRNHMTB6IEjPFPiOzFkuiVbdrzvUY/edit?gid=1587594051#gid=1587594051" target="_blank" style="color: var(--secondary); text-decoration: none; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; font-weight: 500;">
+                        <span class="material-symbols-outlined" style="font-size:1.1rem;">table_chart</span> Abrir Google Sheets del juego
+                    </a>
                 </div>
-            </div>
-        </div>
-        <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border-color);">
-            <p style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:10px; font-weight:600;">Sonido</p>
-            <div class="toggle-row">
-                <label class="switch"><input type="checkbox" id="setSoundEnabled" checked onchange="config.soundEnabled=this.checked; persistNow();"><span class="slider"></span></label>
-                <span>Activar efectos de sonido</span>
-            </div>
-        </div>
-
-        <!-- ── PROYECTOR ── Reabrir/reconectar la ventana del proyector si
-             se cerró sin querer (p.ej. clic accidental en la X), sin tener
-             que volver a la pantalla de configuración inicial. Reutiliza
-             Presentation.connect(), que ya detecta si hay que reabrir la
-             ventana o solo enfocar la existente. -->
-        <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border-color);">
-            <p style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:10px; font-weight:600;">Proyector</p>
-            <p id="settingsProjectorStatus" style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">Sin proyector conectado.</p>
-            <button class="btn-primary" style="background:linear-gradient(135deg, #4f46e5, #9333ea); display:flex; align-items:center; justify-content:center; gap:8px;" onclick="Presentation.connect()">
-                <svg class="lucide-icon icon-cast" viewBox="0 0 24 24"><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M2 12a9 9 0 0 1 8 8"/><path d="M2 16a5 5 0 0 1 4 4"/><line x1="2" x2="2.01" y1="20" y2="20"/></svg> Abrir / reconectar ventana del proyector
-            </button>
-        </div>
-        
-        <div style="margin-top: 16px;">
-            <div style="text-align:center; margin-bottom: 10px;">
-                <button onclick="toggleSettingsModal(); setTimeout(showAppInfo, 150);" style="background:none; border:none; color:var(--secondary); cursor:pointer; font-size:0.82rem; text-decoration:underline; padding:0; width:auto; display:inline-flex; align-items:center; gap:4px;">
-                    <span class="material-symbols-outlined" style="font-size:0.95rem;">info</span> Información y versiones
-                </button>
-            </div>
-            
-            <div style="display:flex; gap:12px;">
-                <button class="btn-secondary" onclick="toggleSettingsModal()" style="flex:1;">Cerrar</button>
-                <button class="btn-primary" onclick="saveSettingsModal()" style="flex:2;">Guardar ajustes</button>
+                <div style="margin-bottom:10px;">
+                    <button type="button" onclick="forceReloadSheetData()" style="width:auto; background:rgba(128,128,128,0.15); border:1px solid var(--border-color); border-radius:8px; padding:8px 12px; font-size:0.82rem; font-weight:600; color:var(--text-main); display:inline-flex; align-items:center; gap:6px;">
+                        <span class="material-symbols-outlined" style="font-size:1rem;">refresh</span> Forzar recarga desde Google Sheets
+                    </button>
+                    <p style="font-size:0.68rem; color:var(--text-muted); line-height:1.4; margin:6px 0 0;">Usa esto si acabas de editar el Sheet (por ejemplo, la columna Dificultad) y el juego no refleja el cambio: los datos se cachean hasta 24h y no se recargan solos mientras la pestaña sigue abierta. Después de recargar, inicia <strong>Nueva partida</strong> para que se aplique.</p>
+                </div>
+                <div style="border-top:1px solid var(--border-color); padding-top:10px;">
+                    <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px; font-weight:600;">📂 Sin internet — cargar Excel desde el PC</p>
+                    <p style="font-size:0.72rem; color:var(--text-muted); margin-bottom:8px; line-height:1.4;">Exporta el Google Sheet como <strong>.xlsx</strong> y cárgalo aquí. Se usará en lugar de la conexión online.</p>
+                    <label for="localExcelInput" style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; background:rgba(128,128,128,0.15); border:1px solid var(--border-color); border-radius:8px; padding:8px 12px; font-size:0.82rem; font-weight:600; color:var(--text-main); transition:background 0.2s;">
+                        <span class="material-symbols-outlined" style="font-size:1rem;">upload_file</span> Seleccionar archivo Excel (.xlsx)
+                    </label>
+                    <input type="file" id="localExcelInput" accept=".xlsx,.xls" style="display:none;" onchange="loadLocalExcel(event)">
+                    <div id="localExcelStatus" style="margin-top:6px; font-size:0.75rem; color:var(--text-muted);"></div>
+                </div>
             </div>
         </div>
     </div>
@@ -4111,6 +4115,8 @@
         // Trae además una clave por defecto incrustada en el código, para
         // que funcione de fábrica sin ningún paso previo; si el moderador
         // guarda una propia en Ajustes técnicos, esa tiene prioridad.
+        // Variantes de "Adivina la Canción" desactivadas por ahora: el código se conserva, solo se ocultan sus botones.
+        const SONG_LOCAL_DRIVE_ENABLED = false;
         const DEFAULT_YT_API_KEY = 'AIzaSyATfHuOsWdwsFlGAg2NN9P4A0xlau6LKZY';
         function getSavedYtApiKey() { try { return localStorage.getItem('trivia_yt_api_key') || DEFAULT_YT_API_KEY; } catch(e) { return DEFAULT_YT_API_KEY; } }
         function saveYtApiKey(key) { try { localStorage.setItem('trivia_yt_api_key', key || ''); } catch(e) {} }
@@ -4128,7 +4134,7 @@
         function getSavedDriveParentFolderId() { try { return localStorage.getItem('trivia_drive_parent_folder') || ''; } catch(e) { return ''; } }
         function saveDriveParentFolderId(id) { try { localStorage.setItem('trivia_drive_parent_folder', id || ''); } catch(e) {} }
 
-        let config = { teamsCount: 3, ptsCorrect: 10, ptsRebound: 5, ptsChallengeMax: 50, ptsMultiple: 10, allowDouble: true, allowFifty: true, allowDoN: true, allowRebounds: false, isDouble: false, isDoubleOrNothing: false, isFiftyFifty: false, timeQuestion: 30, timeAcertijos: 90, timeMultiple: 30, timePictionary: 60, timeTabu: 60, timeStop: 120, timeCharadas: 60, ptsPicFacil: 2, ptsPicIntermedia: 3, ptsPicDificil: 10, ptsChaFacil: 2, ptsChaIntermedia: 3, ptsChaDificil: 10, ptsTabu: 5, ptsStopUnique: 10, ptsStopRepeated: 5, soundEnabled: true, streakThreshold: 3, streakMultiplier: 1.5, streakStep: 2, streakIncrement: 0.5, streakShieldAt: 6, easyMode: false, diceEnabled: false, ytApiKey: getSavedYtApiKey(), driveApiKey: getSavedDriveApiKey(), driveParentFolderId: getSavedDriveParentFolderId(), ptsCancionMax: 10, ptsCancionMin: 1, timeCancionMax: 30, timeCancionRound: 120, cancionStartOffset: 35, cancionSkipIntro: true, cancionSkipIntroMax: 20 };
+        let config = { teamsCount: 3, ptsCorrect: 10, ptsRebound: 5, ptsChallengeMax: 50, ptsMultiple: 10, allowDouble: true, allowFifty: true, allowDoN: true, allowRebounds: false, isDouble: false, isDoubleOrNothing: false, isFiftyFifty: false, timeQuestion: 30, timeAcertijos: 90, timeMultiple: 30, timePictionary: 60, timeTabu: 60, timeStop: 120, timeCharadas: 60, ptsPicFacil: 2, ptsPicIntermedia: 3, ptsPicDificil: 10, ptsChaFacil: 2, ptsChaIntermedia: 3, ptsChaDificil: 10, ptsTabu: 5, ptsStopUnique: 10, ptsStopRepeated: 5, soundEnabled: true, streakThreshold: 3, streakMultiplier: 1.5, streakStep: 2, streakIncrement: 0.5, streakShieldAt: 6, easyMode: false, difficultyLevel: 'dificil', diceEnabled: false, ytApiKey: getSavedYtApiKey(), driveApiKey: getSavedDriveApiKey(), driveParentFolderId: getSavedDriveParentFolderId(), ptsCancionMax: 10, ptsCancionMin: 1, timeCancionMax: 30, timeCancionRound: 120, cancionStartOffset: 35, cancionSkipIntro: true, cancionSkipIntroMax: 20 };
         let state = { db: [], categories: {}, catNames: [], teams: [], currentTurn: null, activeCat: null, activeQ: null, challenges: [], picPools: { facil: [], intermedia: [], dificil: [] }, charadasPools: { facil: [], intermedia: [], dificil: [] }, tabuPools: {}, tabuCategories: new Set(["Aleatoria"]), teamPools: {}, multiplePool: [], acertijosPool: [], stopCategories: [], stopLetters: [], history: [], undoStack: [], gameLog: [], lastScoreUpdated: null, lastScoreDelta: null, roundRespondedCount: 0, roundStartTurn: null, blockedCategories: [], scoreHistory: [], chaosModeActive: false, chaosModeRemaining: 0, chaosCardGatePending: false, chaosModeUsed: false, chaosDoneTeams: [], songCategories: [], songPlaylistIds: {}, songPools: {}, driveSongCategories: [], driveFolderIds: {}, drivePools: {}, driveCategoriesLoaded: false, wildcardLog: [] };
 
         /**
@@ -4147,16 +4153,35 @@
         // Una pregunta del tablero (state.categories) es "jugable" ahora
         // mismo si no se ha usado y, si Modo fácil está activo, si su
         // celda de dificultad contiene "Fácil".
+        // Niveles de dificultad (Ajustes): fácil = solo "Fácil"; intermedia = fáciles e intermedias;
+        // difícil = todas; extremo = solo las marcadas "Difícil". Se lee de la columna Dificultad de las
+        // hojas "Preguntas" y "Opción múltiple". Lo que no está clasificado solo sale en "Difícil" (todas).
+        const DIFFICULTY_LABELS = { facil: 'Fácil', intermedia: 'Intermedia', dificil: 'Difícil', extremo: 'Extremo' };
+        function difficultyRank(d) {
+            d = (d || '').toString();
+            if(d.includes('facil')) return 1;
+            if(d.includes('medi')) return 2;     // media / medio / intermedia
+            if(d.includes('dificil')) return 3;
+            return 0;
+        }
+        function isDifficultyAllowed(d) {
+            const r = difficultyRank(d);
+            switch(config.difficultyLevel || 'dificil') {
+                case 'facil': return r === 1;
+                case 'intermedia': return r === 1 || r === 2;
+                case 'extremo': return r === 3;
+                default: return true;
+            }
+        }
         function isQuestionPlayable(qObj) {
             if(!qObj || qObj.used) return false;
-            if(!config.easyMode) return true;
-            return (qObj.difficulty || '').includes('facil');
+            return isDifficultyAllowed(qObj.difficulty);
         }
         // Cuántas preguntas de Opción Múltiple se pueden sacar AHORA MISMO
         // (respetando Modo fácil en vivo) — usado para el contador
         // "X disponibles" de la tarjeta destacada del tablero.
         function getAvailableMultipleCount() {
-            return state.multiplePool.filter(q => !q.used && (!config.easyMode || (q.difficulty || '').includes('facil'))).length;
+            return state.multiplePool.filter(q => !q.used && isDifficultyAllowed(q.difficulty)).length;
         }
         // Saca al azar una pregunta de Opción Múltiple disponible AHORA
         // MISMO (respetando Modo fácil en vivo) y la marca como usada.
@@ -4164,7 +4189,7 @@
         // "revivir" preguntas de otra dificultad si se cambiaba el toggle
         // a mitad de partida.
         function drawMultipleQuestion() {
-            const available = state.multiplePool.filter(q => !q.used && (!config.easyMode || (q.difficulty || '').includes('facil')));
+            const available = state.multiplePool.filter(q => !q.used && isDifficultyAllowed(q.difficulty));
             if(!available.length) return null;
             const qData = available[Math.floor(Math.random() * available.length)];
             qData.used = true;
@@ -4198,6 +4223,7 @@
         function hydrateSession(payload) {
             if(!payload?.state || !payload?.config) throw new Error('Archivo de partida inválido.');
             config = { ...config, ...payload.config };
+            if(payload.config.easyMode && !payload.config.difficultyLevel) config.difficultyLevel = 'facil'; // partidas guardadas con el antiguo "Modo fácil"
             config.allowRebounds = false; // una partida guardada antes de v7.14 podía traerlos activados
             const savedYtKey = getSavedYtApiKey();
             if(savedYtKey) config.ytApiKey = savedYtKey;
@@ -4503,7 +4529,22 @@
         // partida anterior).
         function updateEasyModeIndicator() {
             const el = document.getElementById('easyModeIndicator');
-            if(el) el.style.display = config.easyMode ? 'flex' : 'none';
+            const lvl = config.difficultyLevel || 'dificil';
+            if(el) {
+                el.style.display = lvl !== 'dificil' ? 'flex' : 'none';
+                const lab = document.getElementById('easyModeLabel'); if(lab) lab.textContent = 'Dificultad: ' + DIFFICULTY_LABELS[lvl];
+            }
+        }
+        // Botones de dificultad de Ajustes: resalta el nivel activo y explica qué filtra.
+        function updateDifficultyButtons() {
+            const lvl = config.difficultyLevel || 'dificil';
+            document.querySelectorAll('#difficultySeg button').forEach(b => b.classList.toggle('active', b.dataset.level === lvl));
+            const help = { facil: 'Solo preguntas marcadas Fácil.', intermedia: 'Preguntas fáciles e intermedias.', dificil: 'Todas las preguntas, de cualquier dificultad.', extremo: 'Solo las preguntas marcadas Difícil.' };
+            const el = document.getElementById('difficultyHelp'); if(el) el.textContent = help[lvl];
+        }
+        function setDifficultyLevel(lvl) {
+            config.difficultyLevel = lvl;
+            persistNow(true); updateDifficultyButtons(); updateEasyModeIndicator(); refreshEasyModeLive();
         }
         // Se llama al cambiar el toggle de Modo fácil en Ajustes técnicos.
         // El filtrado en sí ya es dinámico (ver isQuestionPlayable/
@@ -4514,10 +4555,10 @@
         function refreshEasyModeLive() {
             if(document.getElementById('boardScreen')?.classList.contains('active')) renderBoard();
             if(state.teams?.length) {
-                showToast(config.easyMode
-                    ? '✅ Modo fácil activado: la próxima pregunta será fácil.'
-                    : '🔄 Modo fácil desactivado: vuelven a estar disponibles todas las dificultades.',
-                    'ok', 3200);
+                const lvl = config.difficultyLevel || 'dificil';
+                let qAvail = 0; Object.values(state.categories).forEach(pool => pool.forEach(q => { if(isQuestionPlayable(q)) qAvail++; }));
+                const mAvail = getAvailableMultipleCount();
+                showToast(`Dificultad ${DIFFICULTY_LABELS[lvl]}: ${qAvail} preguntas y ${mAvail} de opción múltiple disponibles desde la próxima pregunta.`, (qAvail + mAvail) > 0 ? 'ok' : 'warn', 4200);
             }
         }
         // Chip fijo (solo moderador) con el equipo que tiene el turno ahora mismo, visible en todas las pantallas.
@@ -5103,7 +5144,7 @@
                     // un cronómetro "fantasma" sobre la ronda nueva.
                     if(this._revealTimeoutId) { clearTimeout(this._revealTimeoutId); this._revealTimeoutId = null; }
 
-                    if(getAvailableMultipleCount() === 0) { showToast(`Se agotaron las preguntas de Opción Múltiple${config.easyMode ? ' en Modo fácil.' : '.'}`, "warn"); this.exit(false); return; }
+                    if(getAvailableMultipleCount() === 0) { showToast(`Se agotaron las preguntas de Opción Múltiple${(config.difficultyLevel || 'dificil') !== 'dificil' ? ' con esta dificultad.' : '.'}`, "warn"); this.exit(false); return; }
                     // MODO CAOS: se resuelve antes de mostrar la pregunta y
                     // las opciones — nada del resto de esta ronda ocurre
                     // hasta que el moderador cierre la carta.
@@ -5120,7 +5161,7 @@
                     // las preguntas disponibles entre el chequeo de arriba
                     // y este punto (poco probable, pero se cubre igual).
                     let qData = drawMultipleQuestion();
-                    if(!qData) { showToast(`Se agotaron las preguntas de Opción Múltiple${config.easyMode ? ' en Modo fácil.' : '.'}`, "warn"); this.exit(false); return; }
+                    if(!qData) { showToast(`Se agotaron las preguntas de Opción Múltiple${(config.difficultyLevel || 'dificil') !== 'dificil' ? ' con esta dificultad.' : '.'}`, "warn"); this.exit(false); return; }
                     // Paso 1: mostrar la pregunta con una breve animación de entrada.
                     let qEl = document.getElementById('multipleQuestionText');
                     qEl.innerText = qData.q;
@@ -7799,14 +7840,13 @@
             // reiniciar. Aquí solo se calculan estadísticas informativas
             // para el toast de confirmación.
             let easyModeQStats = null, easyModeMultStats = null;
-            if(config.easyMode) {
-                let totalBefore = 0, totalFacil = 0;
+            if((config.difficultyLevel || 'dificil') !== 'dificil') {
+                let totalBefore = 0, totalAllowed = 0;
                 Object.keys(state.categories).forEach(cat => {
                     totalBefore += state.categories[cat].length;
-                    totalFacil += state.categories[cat].filter(qObj => qObj.difficulty.includes('facil')).length;
+                    totalAllowed += state.categories[cat].filter(qObj => isDifficultyAllowed(qObj.difficulty)).length;
                 });
-                console.log(`[Modo fácil] Preguntas: ${totalFacil} de ${totalBefore} marcadas como "Fácil".`);
-                easyModeQStats = { before: totalBefore, after: totalFacil };
+                easyModeQStats = { before: totalBefore, after: totalAllowed };
             }
             state.catNames = Object.keys(state.categories);
 
@@ -7853,23 +7893,22 @@
             // (ver drawMultipleQuestion()/getAvailableMultipleCount()),
             // consultando config.easyMode en ese instante. Aquí solo se
             // calculan estadísticas informativas para el toast.
-            if(config.easyMode) {
+            if((config.difficultyLevel || 'dificil') !== 'dificil') {
                 const totalMultBefore = state.multiplePool.length;
-                const totalMultFacil = state.multiplePool.filter(q => q.difficulty.includes('facil')).length;
-                console.log(`[Modo fácil] Opción múltiple: ${totalMultFacil} de ${totalMultBefore} marcadas como "Fácil".`);
-                easyModeMultStats = { before: totalMultBefore, after: totalMultFacil };
+                const totalMultAllowed = state.multiplePool.filter(q => isDifficultyAllowed(q.difficulty)).length;
+                easyModeMultStats = { before: totalMultBefore, after: totalMultAllowed };
             }
             state.multiplePool.sort(()=>0.5-Math.random());
 
             // Toast combinado del Modo fácil: se muestra una sola vez, con
             // el resumen de ambos pools (tablero de Preguntas + Opción
             // Múltiple), en vez de dos avisos separados.
-            if(config.easyMode && (easyModeQStats || easyModeMultStats)) {
+            if((config.difficultyLevel || 'dificil') !== 'dificil' && (easyModeQStats || easyModeMultStats)) {
                 const parts = [];
                 if(easyModeQStats) parts.push(`Preguntas: ${easyModeQStats.after}/${easyModeQStats.before}`);
                 if(easyModeMultStats) parts.push(`Opción múltiple: ${easyModeMultStats.after}/${easyModeMultStats.before}`);
                 const anyAvailable = (easyModeQStats?.after || 0) + (easyModeMultStats?.after || 0) > 0;
-                showToast(`✅ Modo fácil activo — ${parts.join(' · ')} coinciden con "Fácil".`, anyAvailable ? 'ok' : 'warn', 5000);
+                showToast(`✅ Dificultad ${DIFFICULTY_LABELS[config.difficultyLevel]} — ${parts.join(' · ')} cumplen el nivel.`, anyAvailable ? 'ok' : 'warn', 5000);
             }
 
             state.acertijosPool = []; let aData = jsonData[Object.keys(jsonData).find(k=>k.toLowerCase().includes('acertijo'))];
@@ -8604,8 +8643,12 @@
             cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, var(--correct-color), #059669); ${bS}" onclick="Minigames.Acertijos.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">psychology</span> ACERTIJOS</div>`;
             cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, var(--incorrect-color), #e11d48); ${bS}" onclick="Minigames.Stop.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">front_hand</span> STOP!</div>`;
             cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, #ec4899, #db2777); ${bS}" onclick="Minigames.Cancion.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">music_note</span> ADIVINA LA CANCIÓN</div>`;
-            cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, #db2777, #831843); ${bS}" onclick="Minigames.CancionLocal.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">library_music</span> ADIVINA LA CANCIÓN (LOCAL)</div>`;
-            cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, #0891b2, #164e63); ${bS}" onclick="Minigames.CancionDrive.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">cloud</span> ADIVINA LA CANCIÓN (DRIVE)</div>`;
+            if(SONG_LOCAL_DRIVE_ENABLED) {
+                cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, #db2777, #831843); ${bS}" onclick="Minigames.CancionLocal.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">library_music</span> ADIVINA LA CANCIÓN (LOCAL)</div>`;
+            }
+            if(SONG_LOCAL_DRIVE_ENABLED) {
+                cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, #0891b2, #164e63); ${bS}" onclick="Minigames.CancionDrive.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">cloud</span> ADIVINA LA CANCIÓN (DRIVE)</div>`;
+            }
             cO.innerHTML = state.challenges.length ? state.challenges.map(ch => `<div class="tooltip" style="padding:10px 15px; background:rgba(128,128,128,0.1); border:1px solid var(--border-color);">${ch.name}${ch.link?`<a href="${ch.link}" target="_blank" style="margin-left:5px; color:#f59e0b;"><span class="material-symbols-outlined" style="font-size:1.1rem; vertical-align:middle;">open_in_new</span></a>`:''}${ch.desc?`<span class="tooltiptext">${ch.desc}</span>`:''}</div>`).join('') : `<p style="color:var(--text-muted); font-size:0.85rem; padding:10px;">No hay retos extras.</p>`;
             let l=document.getElementById('pruebasList'), o=''; for(let i=0; i<config.teamsCount; i++) { let v=Math.round(config.ptsChallengeMax-(i*config.ptsChallengeMax/(config.teamsCount-1||1))); o+=`<option value="${v}">${v} pts</option>`; }
             l.innerHTML = state.teams.map((t,i) => `<div class="pruebas-row"><strong>${t.id}. ${t.countryName} <span style="font-family:'Apple Color Emoji',sans-serif;">${t.emoji}</span></strong><select id="pr-t-${i}">${o}</select></div>`).join('');
@@ -8614,8 +8657,7 @@
         function applyPruebas() { pushUndo('Puntaje de reto variado'); state.teams.forEach((_,i) => { let p=parseInt(document.getElementById(`pr-t-${i}`)?.value)||0; if(p>0) addExtra(i,p,true); }); recordHistory({ type:'score', title:'Puntaje de reto variado', detail:'Se guardaron los puntos manuales del reto.' }); returnToBoard(false); }
 
         function syncSettingsFormToConfig() {
-            const easyModeToggle = document.getElementById('setEasyMode');
-            if(easyModeToggle) easyModeToggle.checked = !!config.easyMode;
+            updateDifficultyButtons();
             const diceToggle = document.getElementById('setDiceEnabled');
             if(diceToggle) diceToggle.checked = config.diceEnabled !== false;
             document.getElementById('setCorrect').value = config.ptsCorrect;
@@ -8705,19 +8747,42 @@
             persistNow(true);
         }
 
+        // ── VENTANA DE AJUSTES: página principal + subpáginas ──
+        // Todo se guarda solo: al volver de una subpágina y al cerrar (X, clic fuera o Escape).
+        const SETTINGS_PAGE_TITLES = { main: 'Ajustes', scores: 'Puntuaciones y rachas', mini: 'Minijuegos: tiempos y puntos', db: 'Base de datos y Excel local' };
+        let settingsCurrentPage = 'main';
+        function settingsGo(page) {
+            if(page === 'main' && settingsCurrentPage !== 'main') applySettingsFormToConfig();
+            settingsCurrentPage = page;
+            document.querySelectorAll('.settings-page').forEach(el => { el.style.display = (el.id === 'settingsPage-' + page) ? 'block' : 'none'; });
+            document.getElementById('settingsTitle').textContent = SETTINGS_PAGE_TITLES[page] || 'Ajustes';
+            document.getElementById('settingsBackBtn').style.display = page === 'main' ? 'none' : 'inline-flex';
+            document.getElementById('settingsModal').scrollTop = 0;
+        }
+        function openSettingsModal() {
+            syncSettingsFormToConfig();
+            const st = document.getElementById('settingsProjectorStatus');
+            if(st) {
+                if(Presentation.isConnected()) { st.textContent = '📡 Proyector conectado ✓'; st.style.color = 'var(--correct-color)'; }
+                else { st.textContent = 'Sin proyector conectado.'; st.style.color = 'var(--text-muted)'; }
+            }
+            document.getElementById('settingsModalOverlay').style.display = 'block';
+            document.getElementById('settingsModal').style.display = 'block';
+            settingsGo('main');
+        }
+        function closeSettingsModal() {
+            const m = document.getElementById('settingsModal');
+            if(!m || m.style.display !== 'block') return;
+            applySettingsFormToConfig();
+            m.style.display = 'none';
+            document.getElementById('settingsModalOverlay').style.display = 'none';
+        }
         function toggleSettingsModal() {
             const m = document.getElementById('settingsModal');
-            if(m.style.display !== 'block') {
-                syncSettingsFormToConfig();
-                const st = document.getElementById('settingsProjectorStatus');
-                if(st) {
-                    if(Presentation.isConnected()) { st.textContent = '📡 Proyector conectado ✓'; st.style.color = 'var(--correct-color)'; }
-                    else { st.textContent = 'Sin proyector conectado.'; st.style.color = 'var(--text-muted)'; }
-                }
-            }
-            m.style.display = m.style.display === 'block' ? 'none' : 'block';
+            if(m.style.display === 'block') closeSettingsModal(); else openSettingsModal();
         }
-        function saveSettingsModal() { applySettingsFormToConfig(); toggleSettingsModal(); }
+        function saveSettingsModal() { closeSettingsModal(); }
+        document.addEventListener('keydown', e => { if(e.key === 'Escape') closeSettingsModal(); });
     </script>
 </body>
 </html>
