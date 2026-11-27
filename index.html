@@ -1261,7 +1261,7 @@
         .cancion-overlay-text { font-weight:700; letter-spacing:0.5px; animation: cancionPulseText 1.6s ease-in-out infinite; }
         @keyframes cancionPulseText { 0%,100%{ opacity:1; } 50%{ opacity:0.55; } }
 
-        /* ADIVINA LA CANCIÓN (LOCAL) 🎵📁 — carátula extraída del propio MP3 en vez
+        /* ADIVINA LA CANCIÓN 🎵📁 — carátula extraída del propio MP3 en vez
            de video de YouTube. Reutiliza .cancion-overlay para el "escuchando…". */
         #cancionLocalCoverWrap, #pjSongLocalCoverWrap { position:relative; width:100%; max-width:340px; aspect-ratio:1/1; background:#111; border-radius:16px; overflow:hidden; margin:0 auto 18px; box-shadow:0 8px 24px rgba(0,0,0,0.35); }
         #cancionLocalCoverWrap img, #pjSongLocalCoverWrap img { width:100%; height:100%; object-fit:cover; display:block; }
@@ -1281,6 +1281,24 @@
         .settings-row:hover { background: rgba(128,128,128,0.12); }
         .settings-page details summary { outline:none; }
         @media (max-width: 420px) { .diff-seg { grid-template-columns: repeat(2, 1fr); } }
+        .diff-seg button[data-level="facil"]{--dc:#22c55e;--dcf:#fff}
+        .diff-seg button[data-level="intermedia"]{--dc:#eab308;--dcf:#1f1500}
+        .diff-seg button[data-level="dificil"]{--dc:#f97316;--dcf:#fff}
+        .diff-seg button[data-level="extremo"]{--dc:#dc2626;--dcf:#fff}
+        .diff-seg button[data-level]{border:2px solid var(--dc);color:var(--dc);background:transparent}
+        .diff-seg button[data-level].active{background:var(--dc);color:var(--dcf);box-shadow:0 0 0 3px color-mix(in srgb,var(--dc) 30%,transparent)}
+        #setupDifficultySeg{margin-top:8px}
+        #autoTag{position:fixed;left:10px;bottom:10px;z-index:950;display:none;align-items:center;gap:6px;max-width:calc(100vw - 20px);padding:5px 8px 5px 12px;border-radius:100px;background:rgba(20,20,30,0.82);color:#fff;font-size:0.74rem;font-weight:600;border:1px solid rgba(255,255,255,0.2);backdrop-filter:blur(6px)}
+        #autoTag button{width:auto;min-height:0;padding:3px 8px;border-radius:100px;border:none;background:rgba(255,255,255,0.18);color:#fff;font-size:0.8rem;cursor:pointer}
+        #autoPrompt{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.72);padding:16px}
+        #autoPrompt .ap-box{background:var(--card-bg,#1c1c28);color:var(--text-main);border:1px solid var(--border-color);border-radius:20px;padding:26px 22px;max-width:460px;width:100%;text-align:center}
+        #autoPrompt .ap-kicker{font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+        #autoPrompt .ap-title{font-size:1.5rem;font-weight:800;margin:6px 0}
+        #autoPrompt .ap-sub{font-size:0.95rem;margin-bottom:8px}
+        #autoPrompt .ap-next{font-size:0.8rem;color:var(--text-muted);margin-bottom:16px}
+        #autoPrompt .ap-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+        #autoPrompt .ap-btns button{width:auto;padding:10px 18px}
+        #projAutoTag{position:fixed;left:14px;bottom:12px;z-index:900;padding:4px 12px;border-radius:100px;background:rgba(0,0,0,0.55);color:#fff;font-size:0.8rem;font-weight:600;display:none}
 
         /* TARJETAS DE CATEGORÍA DE CANCIÓN — reemplazan los <select> de los
            3 minijuegos de "Adivina la Canción" (YouTube/Local/Drive) por
@@ -1450,7 +1468,7 @@
     <div id="streakBanner"><span id="streakBannerText"></span></div>
 
     <div style="position: fixed; bottom: 12px; right: 24px; font-size: 0.75rem; color: var(--text-muted); opacity: 0.8; font-weight: 400; letter-spacing: 0.3px; z-index: 5000;">
-        © 2026 Fernando Ros • <span onclick="document.getElementById('changelogModal').style.display='block'" style="cursor:pointer; text-decoration:underline; font-weight:500; color:var(--secondary);">Versión 7.15.0</span>
+        © 2026 Fernando Ros • <span onclick="document.getElementById('changelogModal').style.display='block'" style="cursor:pointer; text-decoration:underline; font-weight:500; color:var(--secondary);">Versión 7.16.0</span>
     </div>
 
     <!-- Indicador LED discreto de "Modo fácil" — solo visible para el
@@ -1499,6 +1517,15 @@
         </div>
         <div>
             <div class="changelog-version">
+                <h4><strong>v7.16.0 – Modo automático, rebotes, dificultad al inicio y Adivina la canción</strong></h4>
+                <ul>
+                    <li><strong>Modo automático (activado por defecto, interruptor en Ajustes):</strong> alterna rondas de Respuesta cerrada y Opción múltiple (3 y 3 por defecto, configurable) y cierra cada ciclo con un minijuego. Antes de cada fase aparece una pantalla con “Empezar”, “Saltar fase” y “Pausar”. Un rótulo discreto (también en el proyector) indica la ronda y lo que sigue. Los minijuegos salen por bolsa, sin repetir hasta agotarlos; el que se salta queda excluido de toda la partida.</li>
+                    <li><strong>Opción múltiple con rondas:</strong> responden todos los equipos una vez y se vuelve al tablero.</li>
+                    <li><strong>Rebotes activados</strong> en las preguntas del tablero (se pueden desactivar en Ajustes).</li>
+                    <li><strong>Dificultad al inicio de la partida,</strong> con botones de color según el nivel (también en Ajustes).</li>
+                    <li><strong>Minijuegos:</strong> Pictionary, Charadas, Tabú, Acertijos, Stop y “Adivina la canción” (canciones del disco duro; recuerda la carpeta elegida). Las variantes YouTube y Drive de la canción quedan desactivadas (constante MINIGAMES_ENABLED).</li>
+                    <li><strong>Fin de cada minijuego en automático:</strong> Pictionary, Charadas, Tabú y Adivina la canción, un turno por equipo; Stop, una ronda; Acertijos, 2 por equipo.</li>
+                </ul>
                 <h4><strong>v7.15.0 – Ajustes simplificados y dificultad por niveles</strong></h4>
                 <ul>
                     <li><strong>Ventana de Ajustes simplificada:</strong> la página principal solo trae lo que se activa de un toque (dificultad, sonido, dado, tema claro/oscuro, proyector). Lo demás (puntuaciones y rachas, tiempos y puntos de minijuegos, base de datos y Excel local) vive en subpáginas a las que se entra con un clic en su título. Todo se guarda solo, y la ventana se cierra al hacer clic fuera o con Escape.</li>
@@ -1865,7 +1892,7 @@
     
    <div id="infoModal" style="display: none; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--surface); padding: 28px; border-radius: 20px; border: 1px solid var(--border-color); animation: modalPop 0.22s cubic-bezier(0.4,0,0.2,1); z-index: 10000; width: 90%; max-width: 340px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
     <p style="color: var(--primary); font-weight: 700; margin-bottom: 6px; font-size: 1.5rem;">Trivia Cultural</p>
-    <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 20px;">Versión 7.15.0</p>
+    <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 20px;">Versión 7.16.0</p>
     <p style="margin-bottom: 8px; font-size: 0.95rem; font-weight: 600;">Desarrollado por Fernando Ros</p>
     <p style="margin-bottom: 20px; font-size: 0.9rem;">
         <a href="mailto:rosfernando@gmail.com" style="color: var(--primary); text-decoration: none; display:inline-flex; align-items:center; gap:5px;">
@@ -2032,6 +2059,10 @@
                     <label class="switch"><input type="checkbox" id="setDiceEnabled" checked onchange="config.diceEnabled=this.checked; persistNow(true); updateDiceVisibility(); Presentation.broadcast('DICE_TOGGLE', { diceEnabled: config.diceEnabled });"><span class="slider"></span></label>
                     <span>Dado de categoría aleatoria</span>
                 </div>
+                <div class="toggle-row" style="margin-bottom:10px;">
+                    <label class="switch"><input type="checkbox" id="setAllowRebounds" checked onchange="config.allowRebounds=this.checked; persistNow(true);"><span class="slider"></span></label>
+                    <span>Rebotes en preguntas del tablero</span>
+                </div>
                 <div class="toggle-row" style="margin-bottom:12px;">
                     <label class="switch"><input type="checkbox" id="setLightMode" onchange="setLightModeFromToggle(this.checked)"><span class="slider"></span></label>
                     <span>Modo claro</span>
@@ -2043,6 +2074,20 @@
                     <button class="theme-swatch" data-theme="millionaire_light" onclick="applyTheme('millionaire_light')" title="Neón Azul Claro"  style="background:radial-gradient(circle at 35% 30%, #eaf2ff, #b8d4ff); border-color:#c9960c;"></button>
                     <span style="font-size:0.8rem; color:var(--text-muted); margin-left:4px; flex:1;">Tema · modo <span id="currentThemeLabel">oscuro</span></span>
                 </div>
+            </div>
+
+            <div class="settings-card">
+                <h4>Modo automático</h4>
+                <div class="toggle-row" style="margin-bottom:10px;">
+                    <label class="switch"><input type="checkbox" id="setAutoMode" checked onchange="Auto.setEnabled(this.checked)"><span class="slider"></span></label>
+                    <span>Alternar fases automáticamente</span>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <div class="setup-group" style="margin-bottom:6px; flex:1;"><label>Rondas de respuesta cerrada</label><input type="number" id="setAutoRoundsC" min="1" max="9" onchange="config.autoRoundsC=Math.max(1,parseInt(this.value)||3); persistNow(true); Auto.renderTag();"></div>
+                    <div class="setup-group" style="margin-bottom:6px; flex:1;"><label>Rondas de opción múltiple</label><input type="number" id="setAutoRoundsM" min="1" max="9" onchange="config.autoRoundsM=Math.max(1,parseInt(this.value)||3); persistNow(true); Auto.renderTag();"></div>
+                </div>
+                <p class="settings-help">Cada ciclo alterna cerrada y múltiple y termina con un minijuego. Los minijuegos saltados se excluyen de toda la partida.</p>
+                <button type="button" class="btn-secondary" style="width:auto; padding:6px 14px; min-height:0;" onclick="Auto.resetExcluded()">Restaurar minijuegos saltados</button>
             </div>
 
             <div class="settings-card">
@@ -2143,6 +2188,7 @@
 
                     <div style="background: rgba(236, 72, 153, 0.08); border: 1px solid rgba(236, 72, 153, 0.3); padding: 12px; border-radius: 12px;">
                         <h5 style="color:#ec4899; margin: 0 0 10px 0; display:flex; align-items:center; gap:6px; font-weight:700;"><span class="material-symbols-outlined" style="font-size:1.1rem;">music_note</span> Adivina la Canción</h5>
+                        <div class="setup-group" style="margin-bottom:8px;"><label>Carpeta de canciones (ruta predeterminada)</label><input type="text" id="setCancionLocalPath" onchange="config.cancionLocalPath=this.value.trim(); persistNow(true);" style="width:100%;"></div>
                         <div class="setup-group" style="margin-bottom:8px;"><label>Tiempo por turno de equipo (s)</label><input type="number" id="setTimeCancionRound" min="30"></div>
                         <div class="setup-group" style="margin-bottom:8px;"><label>Tiempo máx. por canción (s)</label><input type="number" id="setTimeCancionMax" min="10"></div>
                         <div class="setup-group" style="margin-bottom:8px;"><label>Saltar intro al reproducir (s) — solo YouTube</label><input type="number" id="setCancionStartOffset" min="0"></div>
@@ -2224,6 +2270,11 @@
             <select id="teamCategorySelect" style="width: 100%; padding: 12px 14px; background: transparent; border: 1px solid var(--border-color); border-radius: 12px; color: var(--text-main); font-size: 1rem; outline: none;">
                 <option value="Cargando...">Cargando categorías...</option>
             </select>
+        </div>
+        <div class="setup-group" style="text-align:center;">
+            <label style="text-align:center;">DIFICULTAD</label>
+            <div id="setupDifficultySeg" class="diff-seg"><button type="button" data-level="facil" onclick="setDifficultyLevel('facil')">Fácil</button><button type="button" data-level="intermedia" onclick="setDifficultyLevel('intermedia')">Intermedia</button><button type="button" data-level="dificil" onclick="setDifficultyLevel('dificil')">Difícil</button><button type="button" data-level="extremo" onclick="setDifficultyLevel('extremo')">Extremo</button></div>
+            <p id="setupDifficultyHelp" class="settings-help" style="margin-top:6px;"></p>
         </div>
         <button id="btnStart" class="btn-primary" style="margin-top: 10px; opacity:0.6; pointer-events:none;" onclick="initGameFlow()" disabled>
             <span class="material-symbols-outlined loading-icon" style="font-size:1rem; vertical-align:middle;">autorenew</span> Cargando…
@@ -2354,7 +2405,7 @@
             <p id="pjSongRevealTitle" style="display:none; font-size:clamp(1.2rem,3vw,1.8rem); font-weight:800; margin-top:18px;"></p>
         </div>
 
-        <!-- ADIVINA LA CANCIÓN (LOCAL) 🎵📁 — espejo con carátula en vez de
+        <!-- ADIVINA LA CANCIÓN 🎵📁 — espejo con carátula en vez de
              video; el audio y la imagen llegan como Blobs por postMessage
              (no por URL, ya que cada ventana tiene su propia memoria). -->
         <div id="pjSongLocalView" style="display:none; flex-direction:column; align-items:center; gap:8px; width:100%; max-width:600px;">
@@ -2889,12 +2940,13 @@
     </div>
 
     <div id="cancionLocalScreen" class="screen" style="max-width: 900px;">
-        <h2 style="display:flex; align-items:center; justify-content:center; gap:10px;"><span class="material-symbols-outlined" style="font-size:2rem; color:#db2777;">library_music</span> Minijuego: Adivina la Canción (Local) 🎵</h2>
+        <h2 style="display:flex; align-items:center; justify-content:center; gap:10px;"><span class="material-symbols-outlined" style="font-size:2rem; color:#db2777;">library_music</span> Minijuego: Adivina la canción 🎵</h2>
         <div id="cancionLocalSetupArea" style="width: 100%; text-align: center;">
-            <p style="color:var(--text-muted); margin-bottom:16px;">Usa tus propios archivos de audio (carpeta <code>Music/</code> en esta computadora). Cada subcarpeta es una categoría (ej. 80s, 90s, Disney). No se sube nada a ningún servidor.</p>
+            <p style="color:var(--text-muted); margin-bottom:16px;">Usa tus propios archivos de audio. Carpeta predeterminada: <code id="cancionLocalPathHint">/Users/fernandoros/Trivia/Trivia music</code>. Cada subcarpeta es una categoría (ej. 80s, 90s, Disney). El navegador no puede abrir una ruta por sí solo: elige la carpeta una vez y la recordará. No se sube nada a ningún servidor.</p>
             <button id="btnCancionLocalPickFolder" class="btn-primary" style="background:#db2777; color:white; width:auto; padding:12px 26px; margin-bottom:6px;" onclick="Minigames.CancionLocal.pickFolder()">
-                <span class="material-symbols-outlined" style="vertical-align:middle;">folder_open</span> Seleccionar carpeta Music
+                <span class="material-symbols-outlined" style="vertical-align:middle;">folder_open</span> Cargar carpeta de canciones
             </button>
+            <button type="button" class="btn-secondary" style="width:auto; padding:8px 14px; min-height:0; margin-left:6px;" onclick="Minigames.CancionLocal.pickFolder(true)">Elegir otra carpeta</button>
             <input type="file" id="cancionLocalFolderInput" class="hidden-file-input" webkitdirectory multiple onchange="Minigames.CancionLocal.handleFolderInput(event)">
             <p id="cancionLocalFolderStatus" class="folder-pick-status">Ninguna carpeta seleccionada todavía.</p>
             <div id="cancionLocalCategoryCards" class="categories-grid song-category-cards" style="margin-bottom:16px;"></div>
@@ -2906,7 +2958,7 @@
         <div id="cancionLocalGameArea" style="display:none; text-align:center; width: 100%; flex-direction: column; align-items: center;">
             <div class="minigame-header">
                 <span id="cancionLocalTeamPill" class="minigame-team-pill">Equipo</span>
-                <span class="minigame-cat-pill"><span class="material-symbols-outlined" style="font-size:1rem;">library_music</span> Adivina la Canción (Local)</span>
+                <span class="minigame-cat-pill"><span class="material-symbols-outlined" style="font-size:1rem;">library_music</span> Adivina la canción</span>
             </div>
             <!-- Info de TURNO (2 min totales, puntos acumulados): discreta,
                  en amarillo — nunca debe competir visualmente con los datos
@@ -3378,7 +3430,7 @@
                 conn.onclose = () => { this.receiverConnections = this.receiverConnections.filter(c => c !== conn); };
             },
 
-            // Variante de broadcast() para "Adivina la Canción (Local)": en vez
+            // Variante de broadcast() para "Adivina la canción": en vez
             // de JSON.stringify (que no puede llevar binarios), manda un objeto
             // real por postMessage (structured clone), único camino que soporta
             // Blobs de audio/carátula. Solo funciona con el fallback de ventana
@@ -3417,6 +3469,7 @@
                     case 'SONG_LOCAL_STOP':   Projector.songLocalStop(); break;
                     case 'START_GAME':      Projector.showBoard(payload); break;
                     case 'RETURN_BOARD':    Projector.showBoard(payload); break;
+                    case 'AUTO_STATUS':     Projector.autoStatus(payload); break;
                     case 'END_GAME':        Projector.showIdle(); break;
                     case 'SELECT_CATEGORY': Projector.selectCategory(payload); break;
                     case 'RENDER_BOARD_CATEGORIES': Projector.renderBoardCategories(payload); break;
@@ -3835,6 +3888,11 @@
                 revealEl.innerHTML = `🎵 <strong>${payload.title || 'Título desconocido'}</strong>${payload.artist ? ' · ' + payload.artist : ''}`;
                 revealEl.style.display = 'block';
             },
+            autoStatus(p) {
+                let el = document.getElementById('projAutoTag');
+                if(!el) { el = document.createElement('div'); el.id = 'projAutoTag'; document.body.appendChild(el); }
+                el.textContent = (p && p.text) || ''; el.style.display = (p && p.text) ? 'block' : 'none';
+            },
             songLocalStop() {
                 const audio = document.getElementById('pjSongLocalAudio');
                 if(audio) { audio.pause(); audio.src = ''; }
@@ -4117,6 +4175,8 @@
         // guarda una propia en Ajustes técnicos, esa tiene prioridad.
         // Variantes de "Adivina la Canción" desactivadas por ahora: el código se conserva, solo se ocultan sus botones.
         const SONG_LOCAL_DRIVE_ENABLED = false;
+        // Minijuegos disponibles en Pruebas especiales. Activos: Pictionary, Charadas, Tabú, Acertijos, Stop y Adivina la canción (local). Apagadas: las variantes YouTube y Drive (el código se conserva).
+        const MINIGAMES_ENABLED = { pictionary:true, charadas:true, tabu:true, acertijos:true, stop:true, cancionYT:false, cancionLocal:true, cancionDrive:false };
         const DEFAULT_YT_API_KEY = 'AIzaSyATfHuOsWdwsFlGAg2NN9P4A0xlau6LKZY';
         function getSavedYtApiKey() { try { return localStorage.getItem('trivia_yt_api_key') || DEFAULT_YT_API_KEY; } catch(e) { return DEFAULT_YT_API_KEY; } }
         function saveYtApiKey(key) { try { localStorage.setItem('trivia_yt_api_key', key || ''); } catch(e) {} }
@@ -4134,7 +4194,7 @@
         function getSavedDriveParentFolderId() { try { return localStorage.getItem('trivia_drive_parent_folder') || ''; } catch(e) { return ''; } }
         function saveDriveParentFolderId(id) { try { localStorage.setItem('trivia_drive_parent_folder', id || ''); } catch(e) {} }
 
-        let config = { teamsCount: 3, ptsCorrect: 10, ptsRebound: 5, ptsChallengeMax: 50, ptsMultiple: 10, allowDouble: true, allowFifty: true, allowDoN: true, allowRebounds: false, isDouble: false, isDoubleOrNothing: false, isFiftyFifty: false, timeQuestion: 30, timeAcertijos: 90, timeMultiple: 30, timePictionary: 60, timeTabu: 60, timeStop: 120, timeCharadas: 60, ptsPicFacil: 2, ptsPicIntermedia: 3, ptsPicDificil: 10, ptsChaFacil: 2, ptsChaIntermedia: 3, ptsChaDificil: 10, ptsTabu: 5, ptsStopUnique: 10, ptsStopRepeated: 5, soundEnabled: true, streakThreshold: 3, streakMultiplier: 1.5, streakStep: 2, streakIncrement: 0.5, streakShieldAt: 6, easyMode: false, difficultyLevel: 'dificil', diceEnabled: false, ytApiKey: getSavedYtApiKey(), driveApiKey: getSavedDriveApiKey(), driveParentFolderId: getSavedDriveParentFolderId(), ptsCancionMax: 10, ptsCancionMin: 1, timeCancionMax: 30, timeCancionRound: 120, cancionStartOffset: 35, cancionSkipIntro: true, cancionSkipIntroMax: 20 };
+        let config = { teamsCount: 3, ptsCorrect: 10, ptsRebound: 5, ptsChallengeMax: 50, ptsMultiple: 10, allowDouble: true, allowFifty: true, allowDoN: true, allowRebounds: true, autoMode: true, autoRoundsC: 3, autoRoundsM: 3, cancionLocalPath: '/Users/fernandoros/Trivia/Trivia music', isDouble: false, isDoubleOrNothing: false, isFiftyFifty: false, timeQuestion: 30, timeAcertijos: 90, timeMultiple: 30, timePictionary: 60, timeTabu: 60, timeStop: 120, timeCharadas: 60, ptsPicFacil: 2, ptsPicIntermedia: 3, ptsPicDificil: 10, ptsChaFacil: 2, ptsChaIntermedia: 3, ptsChaDificil: 10, ptsTabu: 5, ptsStopUnique: 10, ptsStopRepeated: 5, soundEnabled: true, streakThreshold: 3, streakMultiplier: 1.5, streakStep: 2, streakIncrement: 0.5, streakShieldAt: 6, easyMode: false, difficultyLevel: 'dificil', diceEnabled: false, ytApiKey: getSavedYtApiKey(), driveApiKey: getSavedDriveApiKey(), driveParentFolderId: getSavedDriveParentFolderId(), ptsCancionMax: 10, ptsCancionMin: 1, timeCancionMax: 30, timeCancionRound: 120, cancionStartOffset: 35, cancionSkipIntro: true, cancionSkipIntroMax: 20 };
         let state = { db: [], categories: {}, catNames: [], teams: [], currentTurn: null, activeCat: null, activeQ: null, challenges: [], picPools: { facil: [], intermedia: [], dificil: [] }, charadasPools: { facil: [], intermedia: [], dificil: [] }, tabuPools: {}, tabuCategories: new Set(["Aleatoria"]), teamPools: {}, multiplePool: [], acertijosPool: [], stopCategories: [], stopLetters: [], history: [], undoStack: [], gameLog: [], lastScoreUpdated: null, lastScoreDelta: null, roundRespondedCount: 0, roundStartTurn: null, blockedCategories: [], scoreHistory: [], chaosModeActive: false, chaosModeRemaining: 0, chaosCardGatePending: false, chaosModeUsed: false, chaosDoneTeams: [], songCategories: [], songPlaylistIds: {}, songPools: {}, driveSongCategories: [], driveFolderIds: {}, drivePools: {}, driveCategoriesLoaded: false, wildcardLog: [] };
 
         /**
@@ -4221,10 +4281,11 @@
             return payload;
         }
         function hydrateSession(payload) {
+            setTimeout(() => { try { updateDifficultyButtons(); Auto.renderTag(); } catch(e) {} }, 0);
             if(!payload?.state || !payload?.config) throw new Error('Archivo de partida inválido.');
             config = { ...config, ...payload.config };
             if(payload.config.easyMode && !payload.config.difficultyLevel) config.difficultyLevel = 'facil'; // partidas guardadas con el antiguo "Modo fácil"
-            config.allowRebounds = false; // una partida guardada antes de v7.14 podía traerlos activados
+            if(typeof payload.config.allowRebounds !== 'boolean' || !payload.config.rebv716) config.allowRebounds = true; config.rebv716 = true; // v7.16: rebotes activos por defecto
             const savedYtKey = getSavedYtApiKey();
             if(savedYtKey) config.ytApiKey = savedYtKey;
             const savedDriveKey = getSavedDriveApiKey();
@@ -4538,9 +4599,9 @@
         // Botones de dificultad de Ajustes: resalta el nivel activo y explica qué filtra.
         function updateDifficultyButtons() {
             const lvl = config.difficultyLevel || 'dificil';
-            document.querySelectorAll('#difficultySeg button').forEach(b => b.classList.toggle('active', b.dataset.level === lvl));
+            document.querySelectorAll('#difficultySeg button, #setupDifficultySeg button').forEach(b => b.classList.toggle('active', b.dataset.level === lvl));
             const help = { facil: 'Solo preguntas marcadas Fácil.', intermedia: 'Preguntas fáciles e intermedias.', dificil: 'Todas las preguntas, de cualquier dificultad.', extremo: 'Solo las preguntas marcadas Difícil.' };
-            const el = document.getElementById('difficultyHelp'); if(el) el.textContent = help[lvl];
+            ['difficultyHelp','setupDifficultyHelp'].forEach(id => { const el = document.getElementById(id); if(el) el.textContent = help[lvl]; });
         }
         function setDifficultyLevel(lvl) {
             config.difficultyLevel = lvl;
@@ -4737,7 +4798,7 @@
          * (Drive API v3, files.list) y se cachea en state.drivePools para
          * no volver a pedirlo si se repite la categoría. La reproducción y
          * el carátula-desde-ID3 reutilizan EXACTAMENTE el mismo camino que
-         * "Adivina la Canción (Local)" — se descarga el archivo completo
+         * "Adivina la canción" — se descarga el archivo completo
          * como ArrayBuffer (fetch + alt=media) y se le pasa a
          * extractID3Tags(), la misma función que ya usa la versión local.
          * Requiere que las carpetas estén compartidas como "Cualquiera con
@@ -4867,7 +4928,7 @@
 
         /**
          * ════════════════════════════════════════════════════════════════
-         * BIBLIOTECA MUSICAL LOCAL — "Adivina la Canción (Local)"
+         * BIBLIOTECA MUSICAL LOCAL — "Adivina la canción"
          * ════════════════════════════════════════════════════════════════
          * Lee archivos de audio directamente de la computadora del
          * moderador (input[webkitdirectory]): nada se sube a ningún
@@ -4885,6 +4946,20 @@
             // A partir de webkitRelativePath (p.ej. "Music/80s/cancion.mp3")
             // arma {categoría: [File...]}. Los archivos sueltos en la raíz
             // (sin subcarpeta) se agrupan en "General".
+            // Los navegadores no permiten abrir una ruta escrita a mano: la carpeta se elige una vez
+            // (ruta predeterminada en config.cancionLocalPath) y el navegador la recuerda.
+            _db() { return new Promise((res, rej) => { const r = indexedDB.open('trivia-music', 1); r.onupgradeneeded = () => r.result.createObjectStore('h'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
+            async getSavedHandle() { try { const db = await this._db(); return await new Promise((res, rej) => { const q = db.transaction('h').objectStore('h').get('dir'); q.onsuccess = () => res(q.result || null); q.onerror = () => rej(q.error); }); } catch(e) { return null; } },
+            async saveHandle(h) { try { const db = await this._db(); db.transaction('h', 'readwrite').objectStore('h').put(h, 'dir'); } catch(e) {} },
+            async buildFromDirHandle(dir) {
+                const cats = {};
+                for await (const [name, entry] of dir.entries()) {
+                    if(entry.kind === 'file') { if(this.isAudioFile(name)) (cats['General'] = cats['General'] || []).push(await entry.getFile()); }
+                    else { for await (const [n2, e2] of entry.entries()) { if(e2.kind === 'file' && this.isAudioFile(n2)) (cats[name] = cats[name] || []).push(await e2.getFile()); } }
+                }
+                this.categories = cats; this.folderName = dir.name; this.ready = Object.keys(cats).length > 0;
+                return this.ready;
+            },
             buildFromFileList(fileList) {
                 const cats = {}; let root = '';
                 [...fileList].forEach(file => {
@@ -5102,9 +5177,10 @@
                         recordHistory({ type:'answer', title:'Acertijo incorrecto', detail:`${teamLabel(state.currentTurn)} · 0 pts` });
                     }
                     setTurn((state.currentTurn + 1) % state.teams.length);
+                    if(Auto.miniTurnDone(2)) { gameTimer.stop(); stopMusic(); returnToBoard(false); Auto.roundDone('mini'); return; } // 2 acertijos por equipo en automático
                     this.startRound(); 
                 },
-                exit() { gameTimer.stop(); stopMusic(); returnToBoard(false); }
+                exit() { gameTimer.stop(); stopMusic(); returnToBoard(false); Auto.roundDone('mini'); }
             },
             
             Multiple: {
@@ -5112,6 +5188,7 @@
                 init() {
                     playSoundEffect('transition');
                     if(state.currentTurn === null) { showToast("Asigna un turno antes de iniciar.", "warn"); return; }
+                    state.roundRespondedCount = 0; // una ronda: responde cada equipo una vez
                     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
                     document.getElementById('multipleScreen').classList.add('active');
                     this.startRound();
@@ -5153,6 +5230,8 @@
                     let pill = document.getElementById('multipleTeamPill');
                     pill.innerHTML = `<span style="font-family:'Apple Color Emoji',sans-serif;">${t.emoji}</span> ${t.id}. ${t.countryName}${streakBadgeHTML(state.currentTurn)}`;
                     pill.style.backgroundColor = t.color; pill.style.color = getContrastYIQ(t.color);
+                    const _lastOfRound = ((state.roundRespondedCount || 0) + 1) >= state.teams.length;
+                    document.getElementById('btnMultipleNext').textContent = _lastOfRound ? 'Guardar y volver al tablero' : 'Guardar y siguiente';
 
                     // drawMultipleQuestion() respeta Modo fácil EN VIVO: si
                     // el toggle cambió a mitad de partida, esta llamada ya
@@ -5267,10 +5346,17 @@
                     document.getElementById('btnMultipleNext').style.display = 'block'; document.getElementById('btnMultipleExit').style.display = 'block';
                     autoScrollTo('multipleTimerContainer');
                 },
-                nextTeam() { addNormal(state.currentTurn, this.scoreGained, false, this.scoreGained > 0 ? config.ptsMultiple : 0); this.scoreGained = 0; setTurn((state.currentTurn + 1) % state.teams.length); this.startRound(); },
+                nextTeam() {
+                    addNormal(state.currentTurn, this.scoreGained, false, this.scoreGained > 0 ? config.ptsMultiple : 0); this.scoreGained = 0;
+                    state.roundRespondedCount = (state.roundRespondedCount || 0) + 1;
+                    const nextIdx = (state.currentTurn + 1) % state.teams.length;
+                    setTurn(nextIdx);
+                    if(state.roundRespondedCount >= state.teams.length) { gameTimer.stop(); stopMusic(); returnToBoard(false); Auto.roundDone('multiple'); return; }
+                    this.startRound();
+                },
                 exit(advance = true) {
                     if(this._revealTimeoutId) { clearTimeout(this._revealTimeoutId); this._revealTimeoutId = null; }
-                    addNormal(state.currentTurn, this.scoreGained, false, this.scoreGained > 0 ? config.ptsMultiple : 0); this.scoreGained = 0; gameTimer.stop(); stopMusic(); returnToBoard(!!advance);
+                    addNormal(state.currentTurn, this.scoreGained, false, this.scoreGained > 0 ? config.ptsMultiple : 0); this.scoreGained = 0; gameTimer.stop(); stopMusic(); returnToBoard(!!advance); Auto.roundDone('multiple');
                 }
             },
 
@@ -5346,9 +5432,9 @@
                     document.getElementById('picIncorrectList').innerHTML = this.incorrect.length ? this.incorrect.map(w => `<li>❌ ${w}</li>`).join('') : '<li>Ninguna</li>';
                     document.getElementById('btnSavePictionary').style.display = 'inline-block'; this.updateSaveButtons(); autoScrollTo('picResultsArea');
                 },
-                saveAndNext() { addExtra(state.currentTurn, this.score); setTurn((state.currentTurn + 1) % state.teams.length); this.reset(); },
-                saveAndExit() { addExtra(state.currentTurn, this.score); gameTimer.stop(); stopMusic(); returnToBoard(true); },
-                exit() { gameTimer.stop(); stopMusic(); returnToBoard(false); }
+                saveAndNext() { addExtra(state.currentTurn, this.score); setTurn((state.currentTurn + 1) % state.teams.length); if(Auto.miniTurnDone()) { gameTimer.stop(); stopMusic(); returnToBoard(false); Auto.roundDone('mini'); return; } this.reset(); },
+                saveAndExit() { addExtra(state.currentTurn, this.score); gameTimer.stop(); stopMusic(); returnToBoard(true); Auto.roundDone('mini'); },
+                exit() { gameTimer.stop(); stopMusic(); returnToBoard(false); Auto.roundDone('mini'); }
             },
 
             Charadas: {
@@ -5451,9 +5537,9 @@
                     document.getElementById('btnSaveCharadas').style.display = 'inline-block'; 
                     this.updateSaveButtons(); autoScrollTo('chaResultsArea');
                 },
-                saveAndNext() { addExtra(state.currentTurn, this.score); setTurn((state.currentTurn + 1) % state.teams.length); this.reset(); },
-                saveAndExit() { addExtra(state.currentTurn, this.score); gameTimer.stop(); stopMusic(); returnToBoard(true); },
-                exit() { gameTimer.stop(); stopMusic(); returnToBoard(false); }
+                saveAndNext() { addExtra(state.currentTurn, this.score); setTurn((state.currentTurn + 1) % state.teams.length); if(Auto.miniTurnDone()) { gameTimer.stop(); stopMusic(); returnToBoard(false); Auto.roundDone('mini'); return; } this.reset(); },
+                saveAndExit() { addExtra(state.currentTurn, this.score); gameTimer.stop(); stopMusic(); returnToBoard(true); Auto.roundDone('mini'); },
+                exit() { gameTimer.stop(); stopMusic(); returnToBoard(false); Auto.roundDone('mini'); }
             },
 
             Tabu: {
@@ -5518,9 +5604,9 @@
                     document.getElementById('tabuIncorrectList').innerHTML = this.incorrect.length ? this.incorrect.map(w => `<li>❌ ${w}</li>`).join('') : '<li>Ninguna</li>';
                     this.updateSaveButtons(); autoScrollTo('tabuResultsArea');
                 },
-                saveAndNext() { addExtra(state.currentTurn, this.score); setTurn((state.currentTurn + 1) % state.teams.length); this.reset(); },
-                saveAndExit() { addExtra(state.currentTurn, this.score); gameTimer.stop(); stopMusic(); returnToBoard(true); },
-                exit() { gameTimer.stop(); stopMusic(); returnToBoard(false); }
+                saveAndNext() { addExtra(state.currentTurn, this.score); setTurn((state.currentTurn + 1) % state.teams.length); if(Auto.miniTurnDone()) { gameTimer.stop(); stopMusic(); returnToBoard(false); Auto.roundDone('mini'); return; } this.reset(); },
+                saveAndExit() { addExtra(state.currentTurn, this.score); gameTimer.stop(); stopMusic(); returnToBoard(true); Auto.roundDone('mini'); },
+                exit() { gameTimer.stop(); stopMusic(); returnToBoard(false); Auto.roundDone('mini'); }
             },
 
             Stop: {
@@ -5608,9 +5694,9 @@
                         let pts = ((parseInt(document.getElementById(`stop-unique-${i}`).value)||0) * config.ptsStopUnique) + ((parseInt(document.getElementById(`stop-rep-${i}`).value)||0) * config.ptsStopRepeated);
                         if(pts > 0) addExtra(i, pts);
                     });
-                    gameTimer.stop(); clearInterval(this.intervalLetter); returnToBoard(true);
+                    gameTimer.stop(); clearInterval(this.intervalLetter); returnToBoard(true); Auto.roundDone('mini');
                 },
-                exit() { gameTimer.stop(); clearInterval(this.intervalLetter); returnToBoard(false); }
+                exit() { gameTimer.stop(); clearInterval(this.intervalLetter); returnToBoard(false); Auto.roundDone('mini'); }
             },
 
             /**
@@ -5943,7 +6029,7 @@
             },
 
             /**
-             * CancionLocal — "Adivina la Canción (Local)". Misma dinámica que
+             * CancionLocal — "Adivina la canción". Misma dinámica que
              * Cancion (turno cronometrado, puntaje decreciente, revelado),
              * pero la fuente es una carpeta local y la carátula sale del
              * propio MP3 (ID3) en vez de un video de YouTube.
@@ -5966,6 +6052,14 @@
                     document.getElementById('cancionLocalGameArea').style.display = 'none';
                     this.currentCat = null;
                     this.renderCategoryCards();
+                    this.autoLoad();
+                },
+                async autoLoad() {
+                    if(LocalMusicLibrary.ready || !window.showDirectoryPicker) return;
+                    try {
+                        const h = await LocalMusicLibrary.getSavedHandle();
+                        if(h && (await h.queryPermission({ mode: 'read' })) === 'granted') { await LocalMusicLibrary.buildFromDirHandle(h); this.renderCategoryCards(); }
+                    } catch(e) { console.warn('No se pudo reabrir la carpeta guardada', e); }
                 },
                 renderCategoryCards() {
                     const status = document.getElementById('cancionLocalFolderStatus');
@@ -5973,7 +6067,7 @@
                     if(LocalMusicLibrary.ready) {
                         const cats = Object.keys(LocalMusicLibrary.categories);
                         renderSongCategoryCards('cancionLocalCategoryCards', cats, (cat) => this.selectCategory(cat));
-                        broadcastSongCategoryBoard(cats, '📁 Adivina la Canción (Local)');
+                        broadcastSongCategoryBoard(cats, '📁 Adivina la canción');
                         status.textContent = `✅ Carpeta "${LocalMusicLibrary.folderName || 'Music'}" cargada — ${cats.length} categoría(s) encontradas.`;
                         status.className = 'folder-pick-status ok';
                     } else {
@@ -5986,7 +6080,21 @@
                     document.querySelectorAll('#cancionLocalCategoryCards .category-card').forEach(el => el.classList.toggle('song-cat-selected', el.dataset.cat === cat));
                     document.getElementById('btnCancionLocalStart').disabled = false;
                 },
-                pickFolder() { document.getElementById('cancionLocalFolderInput').click(); },
+                async pickFolder(forceNew) {
+                    const status = document.getElementById('cancionLocalFolderStatus');
+                    if(!window.showDirectoryPicker) { document.getElementById('cancionLocalFolderInput').click(); return; }
+                    try {
+                        let h = forceNew ? null : await LocalMusicLibrary.getSavedHandle();
+                        if(!(h && (await h.requestPermission({ mode: 'read' })) === 'granted')) {
+                            h = await showDirectoryPicker({ id: 'trivia-music', mode: 'read', startIn: 'music' });
+                            LocalMusicLibrary.saveHandle(h);
+                        }
+                        status.textContent = 'Leyendo canciones…'; status.className = 'folder-pick-status';
+                        const ok = await LocalMusicLibrary.buildFromDirHandle(h);
+                        if(!ok) { status.textContent = '❌ No se encontraron archivos de audio en esa carpeta ni en sus subcarpetas.'; status.className = 'folder-pick-status err'; }
+                        this.renderCategoryCards();
+                    } catch(e) { if(e && e.name !== 'AbortError') { status.textContent = '❌ No se pudo abrir la carpeta: ' + (e.message || e); status.className = 'folder-pick-status err'; } }
+                },
                 handleFolderInput(event) {
                     const files = event.target.files;
                     const status = document.getElementById('cancionLocalFolderStatus');
@@ -5998,6 +6106,7 @@
                 start() {
                     if(!this.currentCat || !LocalMusicLibrary.categories[this.currentCat]?.length) { showToast('Elige una categoría con canciones.', 'warn'); return; }
                     this.pool = [...LocalMusicLibrary.categories[this.currentCat]].sort(() => 0.5 - Math.random());
+                    this._turnsPlayed = 0;
                     document.getElementById('cancionLocalSetupArea').style.display = 'none';
                     document.getElementById('cancionLocalGameArea').style.display = 'flex';
                     this.startRound();
@@ -6108,18 +6217,18 @@
                     if(!this.playing || this.revealed) return;
                     this.playing = false; songTimer.stop();
                     const secs = songTimer.elapsed, pts = currentSongPoints(secs);
-                    pushUndo('Adivina la Canción (Local): acierto');
+                    pushUndo('Adivina la canción: acierto');
                     playSoundEffect('miniCorrect');
                     addExtra(state.currentTurn, pts, true);
                     this.roundScore += pts;
                     document.getElementById('cancionLocalRoundScore').textContent = this.roundScore;
-                    recordHistory({ type:'score', title:'Adivina la Canción (Local)', detail:`${teamLabel(state.currentTurn)} · +${pts} pts en ${secs}s · "${this.activeTitle}"` });
+                    recordHistory({ type:'score', title:'Adivina la canción', detail:`${teamLabel(state.currentTurn)} · +${pts} pts en ${secs}s · "${this.activeTitle}"` });
                     this._pauseAndReveal();
                 },
                 handleTimeout() {
                     this.playing = false;
                     playSoundEffect('timeout');
-                    recordHistory({ type:'timeout', title:'Adivina la Canción (Local)', detail:`Canción perdida (0 pts) · "${this.activeTitle}" · ${teamLabel(state.currentTurn)}` });
+                    recordHistory({ type:'timeout', title:'Adivina la canción', detail:`Canción perdida (0 pts) · "${this.activeTitle}" · ${teamLabel(state.currentTurn)}` });
                     this._pauseAndReveal();
                 },
                 _pauseAndReveal() {
@@ -6155,7 +6264,7 @@
                     const el = document.createElement('div');
                     el.className = 'toast toast-warn toast-confirm';
                     el.style.cssText = 'pointer-events:all; display:flex; gap:8px; align-items:center; flex-wrap:wrap; white-space:normal;';
-                    el.innerHTML = `<span style="flex:1 1 100%;">¿Terminar "Adivina la Canción (Local)"? El equipo conserva los puntos ya ganados en este turno.</span>`
+                    el.innerHTML = `<span style="flex:1 1 100%;">¿Terminar "Adivina la canción"? El equipo conserva los puntos ya ganados en este turno.</span>`
                         + `<button onclick="this.closest('.toast-confirm').remove(); Minigames.CancionLocal.exit(true);" `
                         + `style="background:var(--incorrect-color);color:white;border:none;border-radius:8px;padding:5px 12px;font-size:0.82rem;font-weight:700;cursor:pointer;width:auto;min-height:0;">Sí, terminar</button>`
                         + `<button onclick="this.closest('.toast-confirm').remove()" `
@@ -6172,8 +6281,10 @@
                     this._revokeActiveUrls();
                     playSoundEffect('timeout');
                     showToast(`⏱ Turno de ${teamLabel(state.currentTurn)} terminado: ${this.roundScore} pts.`, 'ok', 3200);
-                    recordHistory({ type:'timeout', title:'Adivina la Canción (Local): fin de turno', detail:`${teamLabel(state.currentTurn)} · ${this.roundScore} pts en total` });
+                    recordHistory({ type:'timeout', title:'Adivina la canción: fin de turno', detail:`${teamLabel(state.currentTurn)} · ${this.roundScore} pts en total` });
+                    this._turnsPlayed = (this._turnsPlayed || 0) + 1;
                     setTurn((state.currentTurn + 1) % state.teams.length);
+                    if(Auto.miniRunning() && this._turnsPlayed >= state.teams.length) { this.exit(false); return; }
                     this.startRound();
                 },
                 exit(advance) {
@@ -6185,6 +6296,7 @@
                     Presentation.broadcast('STOP_MINIGAME', {});
                     this._revokeActiveUrls();
                     returnToBoard(!!advance);
+                    Auto.roundDone('mini');
                 }
             },
 
@@ -7358,7 +7470,7 @@
             // Resetear preguntas usadas para que estén disponibles en la nueva partida
             Object.values(state.categories).forEach(pool => pool.forEach(q => q.used = false));
             state.multiplePool.forEach(q => q.used = false);
-            state.teams = []; state.currentTurn = null; state.activeCat = null; state.activeQ = null; state.history = []; state.undoStack = []; state.gameLog = []; state.lastScoreUpdated = null; state.lastScoreDelta = null;
+            state.auto = null; state.teams = []; state.currentTurn = null; state.activeCat = null; state.activeQ = null; state.history = []; state.undoStack = []; state.gameLog = []; state.lastScoreUpdated = null; state.lastScoreDelta = null;
             state.scoreHistory = []; state.blockedCategories = []; state.chaosModeActive = false; state.chaosModeRemaining = 0; state.chaosCardGatePending = false; state.chaosModeUsed = false; state.chaosDoneTeams = [];
             updateChaosModeButton();
             document.body.classList.remove('game-active');
@@ -7475,6 +7587,7 @@
         const PODIUM_REVEAL_TOTAL_MS = PODIUM_DELAYS_MS.first + PODIUM_CARD_DURATION_MS + 150;
 
         function showResultsScreen() {
+            Auto.hideAll();
             const _chip = document.getElementById('currentTurnChip'); if(_chip) _chip.style.display = 'none';
             if (!state.teams.length) { showToast('Inicia una partida primero.', 'warn'); return; }
             gameTimer.stop(); stopMusic();
@@ -7770,7 +7883,7 @@
             // inicio solo conserva el toggle de Rebotes, que es el control
             // que se usa más seguido justo antes de arrancar la partida.
             config.allowDouble = true; config.allowFifty = true; config.allowDoN = true;
-            config.allowRebounds = false; // los rebotes ya no se usan (se retiró el interruptor de la pantalla de inicio)
+            config.allowRebounds = config.allowRebounds !== false;
             document.getElementById('tbBtnDouble').style.display = config.allowDouble ? 'flex' : 'none'; document.getElementById('tbBtnFifty').style.display = config.allowFifty ? 'flex' : 'none'; document.getElementById('tbBtnDoN').style.display = config.allowDoN ? 'flex' : 'none';
             if(globalJsonData) { processData(globalJsonData); }
             else {
@@ -7974,6 +8087,7 @@
                 // ese último equipo y jugaba dos veces seguidas (fin de una ronda + inicio de la otra).
                 setTurn(nextIdx);
                 returnToBoard(false);
+                Auto.roundDone('cerrada');
                 return;
             }
 
@@ -8010,6 +8124,7 @@
             recordHistory({ type:'session', title:'Partida iniciada', detail:`${state.teams.length} equipos activos.` });
             updateChaosModeButton();
             persistNow(true);
+            Auto.onGameStart();
         }
 
         function setTurn(index) {
@@ -8393,8 +8508,8 @@
             // ────────────────────────────────────────────────────────────
             const featuredParts = [];
             if(tot>0) featuredParts.push(`<div class="featured-card card-aleatoria" onclick="startRandomQuestion()"><div class="material-symbols-outlined ${iconAnimClassFor('casino')}">casino</div><div class="featured-title">Pregunta aleatoria</div><div class="featured-subtitle">${tot} disponibles</div></div>`);
-            featuredParts.push(`<div class="featured-card card-multiple" onclick="Minigames.Multiple.init()"><div class="material-symbols-outlined ${iconAnimClassFor('quiz')}">quiz</div><div class="featured-title">Opción múltiple</div><div class="featured-subtitle">${getAvailableMultipleCount()} disponibles</div></div>`);
-            featuredParts.push(`<div class="featured-card card-pruebas" onclick="openPruebas()"><div class="material-symbols-outlined ${iconAnimClassFor('fitness_center')}" style="color:var(--primary);">fitness_center</div><div class="featured-title">Pruebas especiales</div><div class="featured-subtitle">Minijuegos y más</div></div>`);
+            if(!Auto.locksBoard()) featuredParts.push(`<div class="featured-card card-multiple" onclick="Minigames.Multiple.init()"><div class="material-symbols-outlined ${iconAnimClassFor('quiz')}">quiz</div><div class="featured-title">Opción múltiple</div><div class="featured-subtitle">${getAvailableMultipleCount()} disponibles</div></div>`);
+            if(!Auto.locksBoard()) featuredParts.push(`<div class="featured-card card-pruebas" onclick="openPruebas()"><div class="material-symbols-outlined ${iconAnimClassFor('fitness_center')}" style="color:var(--primary);">fitness_center</div><div class="featured-title">Pruebas especiales</div><div class="featured-subtitle">Minijuegos y más</div></div>`);
             featured.innerHTML = featuredParts.join('');
 
             // ────────────────────────────────────────────────────────────
@@ -8416,7 +8531,7 @@
                     ...(tot > 0 ? [{ key:'aleatoria', cls:'card-aleatoria', icon:'casino', title:'Pregunta aleatoria', subtitle:`${tot} disponibles` }] : []),
                     { key:'multiple', cls:'card-multiple', icon:'quiz', title:'Opción múltiple', subtitle:`${getAvailableMultipleCount()} disponibles` },
                     { key:'pruebas', cls:'card-pruebas', icon:'fitness_center', title:'Pruebas especiales', subtitle:'Minijuegos y más' }
-                ],
+                ].filter(f => !Auto.locksBoard() || f.key === 'aleatoria'),
                 categories: visibleCatNames.map(cat => ({
                     name: cat, available: avMap.get(cat) || 0,
                     style: getCatStyle(cat), icon: getCatEmoji(cat),
@@ -8609,7 +8724,7 @@
             el.className = 'toast toast-warn toast-confirm';
             el.style.cssText = 'pointer-events:all; display:flex; gap:8px; align-items:center; flex-wrap:wrap; white-space:normal;';
             el.innerHTML = `<span style="flex:1 1 100%;">¿Terminar ronda y volver al tablero?</span>`
-                + `<button onclick="this.closest('.toast-confirm').remove(); returnToBoard(false);" `
+                + `<button onclick="this.closest('.toast-confirm').remove(); returnToBoard(false); Auto.roundDone('cerrada');" `
                 + `style="background:var(--incorrect-color);color:white;border:none;border-radius:8px;`
                 + `padding:5px 12px;font-size:0.82rem;font-weight:700;cursor:pointer;width:auto;min-height:0;">Sí</button>`
                 + `<button onclick="this.closest('.toast-confirm').remove()" `
@@ -8630,21 +8745,135 @@
             toggleInterfaceOverlays(true); document.getElementById('liveScoreboard').style.display='flex'; renderScoreboard(); renderBoard();
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById('boardScreen').classList.add('active');
             Presentation.broadcast('RETURN_BOARD', { teams: teamsForBroadcast(), currentTurn: state.currentTurn, diceEnabled: config.diceEnabled });
+            Auto.renderTag();
         }
+
+        // ── MODO AUTOMÁTICO (v7.16) ─────────────────────────────────────
+        // Ciclo: alterna rondas de respuesta cerrada y opción múltiple (config.autoRoundsC / autoRoundsM)
+        // y cierra con un minijuego. Estado en state.auto (se guarda con la partida).
+        // Cada minijuego avisa con Auto.roundDone('mini') al salir y, si cuenta turnos, con Auto.miniTurnDone().
+        var Auto = {
+            REG: [
+                { id: 'pictionary', name: 'Pictionary', rule: 'Juega un turno por equipo.', run() { Minigames.Pictionary.init(); }, exit() { Minigames.Pictionary.exit(); } },
+                { id: 'charadas', name: 'Charadas', rule: 'Juega un turno por equipo.', run() { Minigames.Charadas.init(); }, exit() { Minigames.Charadas.exit(); } },
+                { id: 'tabu', name: 'Tabú', rule: 'Juega un turno por equipo.', run() { Minigames.Tabu.init(); }, exit() { Minigames.Tabu.exit(); } },
+                { id: 'stop', name: 'Stop', rule: 'Una ronda con todos los equipos.', run() { Minigames.Stop.init(); }, exit() { Minigames.Stop.exit(); } },
+                { id: 'acertijos', name: 'Acertijos', rule: '2 acertijos por equipo.', run() { Minigames.Acertijos.init(); }, exit() { Minigames.Acertijos.exit(); } },
+                { id: 'cancion', name: 'Adivina la canción', rule: 'Juega un turno por equipo.', run() { Minigames.CancionLocal.init(); }, exit() { Minigames.CancionLocal.exit(false); } }
+            ].filter(m => MINIGAMES_ENABLED[m.id === 'cancion' ? 'cancionLocal' : m.id]),
+            // Cuenta turnos del minijuego en curso; devuelve true cuando ya jugó cada equipo (perTeam veces).
+            miniTurnDone(perTeam) { if(!this.miniRunning()) return false; const s = this.s(); s.miniTurns = (s.miniTurns || 0) + 1; return s.miniTurns >= state.teams.length * (perTeam || 1); },
+            s() { if(!state.auto) state.auto = { paused: false, idx: 0, cycle: 1, running: false, phaseType: null, bag: [], excluded: [], pick: null, skipMini: false }; return state.auto; },
+            on() { return config.autoMode !== false && !!(state.teams && state.teams.length) && state.currentTurn !== null; },
+            active() { return this.on() && !this.s().paused; },
+            plan() {
+                const a = [], nC = Math.max(1, config.autoRoundsC || 3), nM = Math.max(1, config.autoRoundsM || 3); let c = 0, m = 0;
+                while(c < nC || m < nM) { if(c < nC) a.push({ t: 'cerrada', n: ++c, of: nC }); if(m < nM) a.push({ t: 'multiple', n: ++m, of: nM }); }
+                a.push({ t: 'mini' }); return a;
+            },
+            cur() { const p = this.plan(); return p[this.s().idx % p.length]; },
+            label(p) { return p.t === 'cerrada' ? `Respuesta cerrada · ronda ${p.n}/${p.of}` : p.t === 'multiple' ? `Opción múltiple · ronda ${p.n}/${p.of}` : 'Minijuego'; },
+            short(p) { return p.t === 'cerrada' ? `cerrada ${p.n}/${p.of}` : p.t === 'multiple' ? `múltiple ${p.n}/${p.of}` : 'minijuego'; },
+            locksBoard() { return this.active() && this.s().running && this.s().phaseType === 'cerrada'; },
+            miniRunning() { return this.active() && this.s().running && this.s().phaseType === 'mini'; },
+            available() { const ex = this.s().excluded; return this.REG.filter(m => !ex.includes(m.id)); },
+            pickMini() {
+                const s = this.s(), av = this.available(); if(!av.length) { s.pick = null; return null; }
+                s.bag = s.bag.filter(id => av.some(m => m.id === id)); if(!s.bag.length) s.bag = av.map(m => m.id);
+                s.pick = s.bag.splice(Math.floor(Math.random() * s.bag.length), 1)[0]; return av.find(m => m.id === s.pick);
+            },
+            advance() { const s = this.s(); s.idx = (s.idx + 1) % this.plan().length; if(s.idx === 0) s.cycle++; s.running = false; s.phaseType = null; s.pick = null; s.skipMini = false; },
+            onGameStart() { state.auto = null; this.renderTag(); if(config.autoMode !== false) this.showPrompt(); },
+            hidePrompt() { const el = document.getElementById('autoPrompt'); if(el) el.style.display = 'none'; },
+            hideAll() { this.hidePrompt(); const t = document.getElementById('autoTag'); if(t) t.style.display = 'none'; Presentation.broadcast('AUTO_STATUS', { text: '' }); },
+            showPrompt() {
+                if(!this.on()) { this.hideAll(); return; }
+                const s = this.s(); if(s.paused) { this.renderTag(); return; }
+                let p = this.cur();
+                if(p.t === 'mini' && !(s.pick && this.available().some(m => m.id === s.pick))) {
+                    if(!this.pickMini()) { showToast('No quedan minijuegos disponibles: se omite esa fase.', 'warn', 3500); this.advance(); p = this.cur(); }
+                }
+                s.phaseType = p.t; s.running = false;
+                const team = teamLabel(state.currentTurn), nx = this.plan()[(s.idx + 1) % this.plan().length];
+                const sub = p.t === 'cerrada' ? `Abre la ronda ${team}: elige la categoría. Después responde cada equipo una vez.`
+                          : p.t === 'multiple' ? `Empieza ${team}. Responde cada equipo una vez y se vuelve al tablero.`
+                          : (() => { const m = this.REG.find(x => x.id === s.pick); return `${m?.name || 'Minijuego'} · empieza ${team}. ${m?.rule || ''}`; })();
+                document.getElementById('apKicker').textContent = `Ciclo ${s.cycle} · siguiente fase`;
+                document.getElementById('apTitle').textContent = this.label(p);
+                document.getElementById('apSub').textContent = sub;
+                document.getElementById('apNext').textContent = 'Después: ' + this.short(nx);
+                document.getElementById('autoPrompt').style.display = 'flex';
+                this.renderTag(); persistNow(true);
+            },
+            start() {
+                const s = this.s(); this.hidePrompt(); const p = this.cur(); s.phaseType = p.t; s.running = true; s.miniTurns = 0;
+                const skipPhase = (msg) => { showToast(msg, 'warn', 4000); s.running = false; this.advance(); this.showPrompt(); };
+                if(p.t === 'cerrada') {
+                    let n = 0; Object.values(state.categories).forEach(pool => pool.forEach(q => { if(isQuestionPlayable(q)) n++; }));
+                    if(!n) return skipPhase('Se agotaron las preguntas de este nivel de dificultad: se pasa a la siguiente fase.');
+                    state.roundRespondedCount = 0;
+                    if(document.getElementById('boardScreen')?.classList.contains('active')) renderBoard(); else returnToBoard(false);
+                    showToast(`${teamLabel(state.currentTurn)} abre la ronda: elige la categoría.`, 'ok', 3500);
+                } else if(p.t === 'multiple') {
+                    if(getAvailableMultipleCount() === 0) return skipPhase('Se agotaron las preguntas de opción múltiple: se pasa a la siguiente fase.');
+                    Minigames.Multiple.init();
+                } else {
+                    const m = this.REG.find(x => x.id === s.pick); if(!m) return skipPhase('No hay minijuego disponible.');
+                    m.run();
+                }
+                this.renderTag();
+            },
+            roundDone(type) {
+                const s = this.s(); if(!this.active() || !s.running || s.phaseType !== type) return;
+                if(type === 'mini' && s.skipMini && s.pick && !s.excluded.includes(s.pick)) s.excluded.push(s.pick);
+                this.advance(); this.showPrompt();
+            },
+            skip() {
+                if(!this.on()) return; const s = this.s(), p = this.cur();
+                if(s.running && p.t === 'mini') { s.skipMini = true; const m = this.REG.find(x => x.id === s.pick); if(m) m.exit(); return; }
+                if(s.running && p.t === 'multiple') { Minigames.Multiple.exit(false); return; }
+                if(s.running && p.t === 'cerrada') { gameTimer.stop(); stopMusic(); returnToBoard(false); this.advance(); this.showPrompt(); return; }
+                if(p.t === 'mini' && s.pick) { if(!s.excluded.includes(s.pick)) s.excluded.push(s.pick); s.pick = null; this.showPrompt(); return; }
+                this.advance(); this.showPrompt();
+            },
+            pause() {
+                if(!this.on()) return; const s = this.s();
+                if(!s.paused) { s.paused = true; this.hidePrompt(); showToast('Automático en pausa.', 'info'); if(document.getElementById('boardScreen')?.classList.contains('active')) renderBoard(); this.renderTag(); }
+                else { s.paused = false; s.running = false; showToast('Automático reanudado.', 'ok'); this.showPrompt(); }
+                persistNow(true);
+            },
+            setEnabled(on) {
+                config.autoMode = !!on; persistNow(true);
+                const cb = document.getElementById('setAutoMode'); if(cb) cb.checked = !!on;
+                if(!on) { this.hidePrompt(); if(state.auto) state.auto.running = false; if(document.getElementById('boardScreen')?.classList.contains('active')) renderBoard(); this.renderTag(); }
+                else if(this.on()) { const s = this.s(); s.paused = false; s.running = false; if(document.getElementById('boardScreen')?.classList.contains('active')) this.showPrompt(); else this.renderTag(); }
+            },
+            disable() { this.setEnabled(false); showToast('Automático desactivado (se reactiva en Ajustes).', 'info', 3500); },
+            resetExcluded() { this.s().excluded = []; persistNow(true); showToast('Minijuegos saltados restaurados.', 'ok'); },
+            renderTag() {
+                const el = document.getElementById('autoTag'); if(!el) return;
+                const show = config.autoMode !== false && state.teams && state.teams.length && document.body.classList.contains('game-active') && !document.getElementById('resultsScreen')?.classList.contains('active');
+                if(!show) { el.style.display = 'none'; Presentation.broadcast('AUTO_STATUS', { text: '' }); return; }
+                const s = this.s(), pl = this.plan(), p = this.cur(), nx = pl[(s.idx + 1) % pl.length];
+                const txt = s.paused ? 'Automático en pausa' : `${this.label(p)} · siguiente: ${this.short(nx)}`;
+                el.innerHTML = `<span>${txt}</span><button onclick="Auto.pause()" title="${s.paused ? 'Reanudar' : 'Pausar'}">${s.paused ? '▶' : '⏸'}</button><button onclick="Auto.skip()" title="Saltar fase">⏭</button><button onclick="Auto.disable()" title="Desactivar automático">✕</button>`;
+                el.style.display = 'flex'; Presentation.broadcast('AUTO_STATUS', { text: s.paused ? '' : txt });
+            }
+        };
 
         // --- PRUEBAS GLOBALES ---
         function openPruebas() {
             playSoundEffect('transition');
             toggleInterfaceOverlays(false); let cM=document.getElementById('minigamesContainer'), cO=document.getElementById('otherChallengesContainer'); cM.innerHTML=''; cO.innerHTML='';
             const bS = "color:white; font-weight:bold; border:none; font-size:0.95rem; padding:12px 20px;";
-            cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, #a855f7, #6366f1); ${bS}" onclick="Minigames.Pictionary.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">draw</span> PICTIONARY</div>`;
-            cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, #f59e0b, #d97706); ${bS}" onclick="Minigames.Charadas.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">directions_run</span> CHARADAS</div>`;
-            cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, var(--incorrect-color), #f97316); ${bS}" onclick="Minigames.Tabu.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">speaker_notes_off</span> TABÚ</div>`;
-            cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, var(--correct-color), #059669); ${bS}" onclick="Minigames.Acertijos.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">psychology</span> ACERTIJOS</div>`;
-            cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, var(--incorrect-color), #e11d48); ${bS}" onclick="Minigames.Stop.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">front_hand</span> STOP!</div>`;
-            cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, #ec4899, #db2777); ${bS}" onclick="Minigames.Cancion.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">music_note</span> ADIVINA LA CANCIÓN</div>`;
-            if(SONG_LOCAL_DRIVE_ENABLED) {
-                cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, #db2777, #831843); ${bS}" onclick="Minigames.CancionLocal.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">library_music</span> ADIVINA LA CANCIÓN (LOCAL)</div>`;
+            if(MINIGAMES_ENABLED.pictionary) cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, #a855f7, #6366f1); ${bS}" onclick="Minigames.Pictionary.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">draw</span> PICTIONARY</div>`;
+            if(MINIGAMES_ENABLED.charadas) cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, #f59e0b, #d97706); ${bS}" onclick="Minigames.Charadas.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">directions_run</span> CHARADAS</div>`;
+            if(MINIGAMES_ENABLED.tabu) cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, var(--incorrect-color), #f97316); ${bS}" onclick="Minigames.Tabu.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">speaker_notes_off</span> TABÚ</div>`;
+            if(MINIGAMES_ENABLED.acertijos) cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, var(--correct-color), #059669); ${bS}" onclick="Minigames.Acertijos.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">psychology</span> ACERTIJOS</div>`;
+            if(MINIGAMES_ENABLED.stop) cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, var(--incorrect-color), #e11d48); ${bS}" onclick="Minigames.Stop.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">front_hand</span> STOP!</div>`;
+            if(MINIGAMES_ENABLED.cancionYT) cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, #ec4899, #db2777); ${bS}" onclick="Minigames.Cancion.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">music_note</span> ADIVINA LA CANCIÓN</div>`;
+            if(MINIGAMES_ENABLED.cancionLocal) {
+                cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, #db2777, #831843); ${bS}" onclick="Minigames.CancionLocal.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">library_music</span> ADIVINA LA CANCIÓN</div>`;
             }
             if(SONG_LOCAL_DRIVE_ENABLED) {
                 cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, #0891b2, #164e63); ${bS}" onclick="Minigames.CancionDrive.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">cloud</span> ADIVINA LA CANCIÓN (DRIVE)</div>`;
@@ -8657,7 +8886,15 @@
         function applyPruebas() { pushUndo('Puntaje de reto variado'); state.teams.forEach((_,i) => { let p=parseInt(document.getElementById(`pr-t-${i}`)?.value)||0; if(p>0) addExtra(i,p,true); }); recordHistory({ type:'score', title:'Puntaje de reto variado', detail:'Se guardaron los puntos manuales del reto.' }); returnToBoard(false); }
 
         function syncSettingsFormToConfig() {
+            [['pictionary','setTimePictionary'],['charadas','setTimeCharadas'],['tabu','setTimeTabu'],['acertijos','setTimeAcertijos'],['stop','setTimeStop']].forEach(([k,id]) => {
+                const card = document.getElementById(id)?.parentElement?.parentElement; if(card) card.style.display = MINIGAMES_ENABLED[k] ? '' : 'none';
+            });
             updateDifficultyButtons();
+            const _rb = document.getElementById('setAllowRebounds'); if(_rb) _rb.checked = config.allowRebounds !== false;
+            const _am = document.getElementById('setAutoMode'); if(_am) _am.checked = config.autoMode !== false;
+            const _ac = document.getElementById('setAutoRoundsC'); if(_ac) _ac.value = config.autoRoundsC || 3;
+            const _amm = document.getElementById('setAutoRoundsM'); if(_amm) _amm.value = config.autoRoundsM || 3;
+            const _lp = document.getElementById('setCancionLocalPath'); if(_lp) _lp.value = config.cancionLocalPath || '';
             const diceToggle = document.getElementById('setDiceEnabled');
             if(diceToggle) diceToggle.checked = config.diceEnabled !== false;
             document.getElementById('setCorrect').value = config.ptsCorrect;
@@ -8784,5 +9021,20 @@
         function saveSettingsModal() { closeSettingsModal(); }
         document.addEventListener('keydown', e => { if(e.key === 'Escape') closeSettingsModal(); });
     </script>
+<div id="autoTag"></div>
+    <div id="autoPrompt">
+        <div class="ap-box">
+            <div id="apKicker" class="ap-kicker"></div>
+            <div id="apTitle" class="ap-title"></div>
+            <div id="apSub" class="ap-sub"></div>
+            <div id="apNext" class="ap-next"></div>
+            <div class="ap-btns">
+                <button class="btn-primary" onclick="Auto.start()">Empezar</button>
+                <button class="btn-secondary" onclick="Auto.skip()">Saltar fase</button>
+                <button class="btn-secondary" onclick="Auto.pause()">Pausar</button>
+            </div>
+        </div>
+    </div>
+    <script>try { updateDifficultyButtons(); } catch(e) {}</script>
 </body>
 </html>
