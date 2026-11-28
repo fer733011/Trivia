@@ -329,7 +329,13 @@
 
         .game-logo { display: block; margin: 0 auto 15px auto; width: 100%; max-width: 560px; height: auto; }
         #splashScreen .game-logo { max-width: 680px; }
-        #setupScreen .game-logo { max-width: 540px; }
+        #setupScreen .game-logo { max-width: 280px; margin-bottom: 6px; }
+        #setupScreen.screen { padding: 16px 24px; }
+        #setupScreen > h3 { margin-bottom: 10px !important; }
+        #setupScreen .setup-group { margin-bottom: 10px; }
+        #setupScreen .settings-help { font-size: 0.74rem; margin-top: 4px !important; }
+        .setup-actions { display: flex; gap: 10px; width: 100%; max-width: 540px; margin: 6px auto 0 auto; }
+        #setupScreen .setup-actions #btnStart, #setupScreen .setup-actions #btnConnectProjector { flex: 1; width: auto; max-width: none; margin: 0; padding: 10px 8px; font-size: 0.88rem; line-height: 1.15; white-space: normal; text-align: center; }
 
         .setup-group { margin-bottom: 18px; text-align: left; width: 100%; }
         .setup-group label { display: block; margin-bottom: 7px; color: var(--text-muted); font-weight: 500; font-size: 0.85rem; letter-spacing: 0.4px; text-transform: uppercase; }
@@ -1289,16 +1295,21 @@
         .diff-seg button[data-level].active{background:var(--dc);color:var(--dcf);box-shadow:0 0 0 3px color-mix(in srgb,var(--dc) 30%,transparent)}
         #setupDifficultySeg{margin-top:8px}
         .mini-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
-        .mini-chip{width:auto;min-height:0;padding:6px 14px;border-radius:100px;border:2px solid var(--primary);background:transparent;color:var(--primary);font-weight:700;font-size:0.85rem;cursor:pointer;opacity:0.65}
-        .mini-chip.on{background:var(--primary);color:#fff;opacity:1}
-        #tabuScreen.screen{max-width:1150px}
-        .tabu-split{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:center;width:100%;margin-top:6px}
-        .tabu-left{text-align:center;min-width:0}
-        .tabu-right{display:flex;flex-direction:column;align-items:center;gap:12px}
-        body #tabuTimer.timer-text, body[data-theme] #tabuTimer.timer-text{font-size:clamp(4.5rem,9vw,8rem) !important;min-width:clamp(180px,22vw,280px);padding:24px !important;margin-bottom:0}
-        .tabu-actions{display:grid;grid-template-columns:1fr;gap:8px;width:100%;max-width:250px}
-        .tabu-actions button{padding:8px 12px !important;font-size:0.9rem !important;margin:0 !important}
-        @media (max-width: 760px){ .tabu-split{grid-template-columns:1fr} .tabu-left{order:2} .tabu-right{order:1} }
+        .mini-chip{width:auto;min-height:0;padding:6px 14px;border-radius:100px;border:2px solid rgba(0,204,252,0.55);background:transparent;color:var(--text-main);font-weight:700;font-size:0.85rem;cursor:pointer;opacity:0.65}
+        .mini-chip.on{background:linear-gradient(135deg,var(--brand-light,#7fe9ff),var(--brand-cyan,#00ccfc));border-color:var(--brand-cyan,#00ccfc);color:var(--brand-deep,#001b44);opacity:1}
+        /* Tabú: el contenido llena el alto de la pantalla; palabra y prohibidas lo más grandes posible */
+        #tabuScreen.screen{max-width:1400px;padding:16px 28px}
+        .tabu-split{display:grid;grid-template-columns:1.7fr 1fr;gap:26px;align-items:stretch;width:100%;height:calc(100dvh - 260px);min-height:340px;margin-top:6px}
+        .tabu-left{display:flex;flex-direction:column;gap:14px;min-width:0;height:100%}
+        #tabuTargetWord{font-size:clamp(2.4rem,min(7vw,13.3vh),6.3rem) !important;margin:0 !important;word-break:normal !important;overflow-wrap:normal !important;letter-spacing:0;text-align:center;line-height:1.05;color:var(--timer-color,#00ccfc);text-shadow:none}
+        body.light-mode #tabuTargetWord{color:#0369a1;text-shadow:none}
+        .tabu-prohibited{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:rgba(128,128,128,0.1);border-radius:18px;padding:14px 22px;text-align:center}
+        #tabuProhibitedList{font-size:clamp(1.7rem,5.6vh,3.6rem) !important;line-height:1.22 !important}
+        .tabu-right{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+        body #tabuTimer.timer-text, body[data-theme] #tabuTimer.timer-text{font-size:clamp(2.8rem,5.5vw,4.6rem) !important;min-width:clamp(120px,14vw,175px);padding:16px !important;margin:0}
+        .tabu-actions{display:grid;grid-template-columns:1fr;gap:10px;width:100%;max-width:280px}
+        .tabu-actions button{padding:10px 12px !important;font-size:0.95rem !important;margin:0 !important}
+        @media (max-width: 760px){ .tabu-split{grid-template-columns:1fr;height:auto} .tabu-left{order:2} .tabu-right{order:1} }
         #autoTag{position:fixed;left:10px;bottom:10px;z-index:950;display:none;align-items:center;gap:6px;max-width:calc(100vw - 20px);padding:5px 8px 5px 12px;border-radius:100px;background:rgba(20,20,30,0.82);color:#fff;font-size:0.74rem;font-weight:600;border:1px solid rgba(255,255,255,0.2);backdrop-filter:blur(6px)}
         #autoTag button{width:auto;min-height:0;padding:3px 8px;border-radius:100px;border:none;background:rgba(255,255,255,0.18);color:#fff;font-size:0.8rem;cursor:pointer}
         #autoPrompt{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.72);padding:16px}
@@ -1392,6 +1403,12 @@
             transition: all 0.25s ease;
         }
         body.game-active #chaosModeToggle { display: flex; }
+        #autoModeBtn { display: none; position: fixed; top: 54px; right: 16px; z-index: 9500; align-items: center; gap: 6px; padding: 6px 12px; width: auto; min-height: 0; border-radius: 100px; cursor: pointer; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.3px; background: rgba(0,204,252,0.10); border: 1px solid rgba(0,204,252,0.4); color: #00ccfc; transition: all 0.25s ease; }
+        #autoModeBtn .material-symbols-outlined { font-size: 1.1rem; }
+        #autoModeBtn.paused { background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.5); color: #f59e0b; }
+        #autoModeBtn.off { background: rgba(128,128,128,0.12); border-color: rgba(128,128,128,0.4); color: var(--text-muted); }
+        body.game-active #autoModeBtn { display: flex; }
+        @media (max-width: 600px) { #autoModeBtn .am-text { display: none; } #autoModeBtn { padding: 6px 8px; } }
         #chaosModeToggle .material-symbols-outlined { font-size: 1.2rem; animation: chaosTogglePassiveSpin 6s linear infinite; }
         #chaosModeToggle.active {
             background: rgba(168,85,247,0.22); border-color: rgba(168,85,247,0.55);
@@ -1513,6 +1530,7 @@
          body.chaos-mode-active en ambas, sincronizada por
          Presentation.broadcast('CHAOS_MODE_TOGGLE', ...) — ver
          toggleChaosMode()/deactivateChaosMode() y Projector.onMessage). -->
+    <button type="button" id="autoModeBtn" class="on" onclick="Auto.toggleBtn()"><span class="material-symbols-outlined am-icon">pause</span><span class="am-text">Auto activo · pausar</span></button>
     <div id="chaosScreenTint"></div>
 
     <!-- ════════════════════════════════════════════════════════════════
@@ -1530,7 +1548,7 @@
             <div class="changelog-version">
                 <h4><strong>v7.16.0 – Modo automático, rebotes, dificultad al inicio y Adivina la canción</strong></h4>
                 <ul>
-                    <li><strong>Modo automático (activado por defecto, interruptor en Ajustes):</strong> alterna rondas de Respuesta cerrada y Opción múltiple (3 y 3 por defecto, configurable) y cierra cada ciclo con un minijuego. Antes de cada fase aparece una pantalla con “Empezar”, “Saltar fase” y “Pausar”. Un rótulo discreto (también en el proyector) indica la ronda y lo que sigue. Los minijuegos salen por bolsa, sin repetir hasta agotarlos; el que se salta queda excluido de toda la partida.</li>
+                    <li><strong>Modo automático (activado por defecto; botón “Auto” bajo el de Caos e interruptor en Ajustes):</strong> alterna rondas de Respuesta cerrada y Opción múltiple (3 y 3 por defecto, configurable) y cierra cada ciclo con un minijuego. Antes de cada fase aparece una pantalla con “Empezar”, “Saltar fase” y “Pausar”. Un rótulo discreto (también en el proyector) indica la ronda y lo que sigue. Los minijuegos salen por bolsa, sin repetir hasta agotarlos; el que se salta queda excluido de toda la partida.</li>
                     <li><strong>Opción múltiple con rondas:</strong> responden todos los equipos una vez y se vuelve al tablero.</li>
                     <li><strong>Rebotes activados</strong> en las preguntas del tablero (se pueden desactivar en Ajustes).</li>
                     <li><strong>Dificultad al inicio de la partida,</strong> con botones de color según el nivel (también en Ajustes).</li>
@@ -2293,12 +2311,14 @@
             <div id="setupMinis" class="mini-chips"></div>
             <p class="settings-help" style="margin-top:6px;">Toca para activar o desactivar. Solo los activos salen en Pruebas especiales y en el modo automático.</p>
         </div>
-        <button id="btnStart" class="btn-primary" style="margin-top: 10px; opacity:0.6; pointer-events:none;" onclick="initGameFlow()" disabled>
+        <div class="setup-actions">
+        <button id="btnStart" class="btn-primary" style="opacity:0.6; pointer-events:none;" onclick="initGameFlow()" disabled>
             <span class="material-symbols-outlined loading-icon" style="font-size:1rem; vertical-align:middle;">autorenew</span> Cargando…
         </button>
         <button id="btnConnectProjector" class="btn-primary" onclick="Presentation.connect()" title="Abre esta partida en una segunda ventana/pantalla para el proyector">
             <svg class="lucide-icon icon-cast" viewBox="0 0 24 24"><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M2 12a9 9 0 0 1 8 8"/><path d="M2 16a5 5 0 0 1 4 4"/><line x1="2" x2="2.01" y1="20" y2="20"/></svg> <span id="btnConnectProjectorLabel">Conectar proyector extendido</span>
         </button>
+        </div>
     </div>
 
     <!-- ════════════════════════════════════════════════════════════════
@@ -2796,9 +2816,9 @@
             </div>
             <div class="tabu-split">
                 <div class="tabu-left">
-                    <div id="tabuTargetWord" class="game-word-text" style="font-size: 3.8rem; margin-bottom: 15px; letter-spacing: 0;">OBJETIVO</div>
-                    <div style="background: rgba(128,128,128,0.1); border-radius: 16px; padding: 20px; max-width: 450px; margin: 0 auto;">
-                        <p style="font-size:0.85rem; color:var(--text-muted); text-transform:uppercase; margin-bottom:12px; font-weight:700;">⛔ Palabras prohibidas:</p>
+                    <div id="tabuTargetWord" class="game-word-text">OBJETIVO</div>
+                    <div class="tabu-prohibited">
+                        <p style="font-size:0.9rem; color:var(--text-muted); text-transform:uppercase; margin-bottom:10px; font-weight:700;">⛔ Palabras prohibidas:</p>
                         <ul id="tabuProhibitedList" style="list-style:none; font-size:1.6rem; color:var(--text-main); line-height:1.6; font-weight:500;"></ul>
                     </div>
                 </div>
@@ -7274,7 +7294,24 @@
         function fitTabuWord(el) {
             if(!el) return;
             el.classList.toggle('tabu-word-compact', el.innerText.length > 14);
+            // La palabra se encoge hasta caber sin partirse y sin pasar de ~30 % del alto disponible
+            el.style.removeProperty('font-size');
+            const box = el.parentElement;
+            if(box && box.clientHeight) {
+                const maxH = box.clientHeight * 0.30; let fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
+                while((el.scrollWidth > el.clientWidth + 1 || el.offsetHeight > maxH) && fs > 28 && n++ < 40) { fs *= 0.93; el.style.setProperty('font-size', fs + 'px', 'important'); }
+            }
+            requestAnimationFrame(fitTabuList);
         }
+        // Las palabras prohibidas se ajustan al alto de su recuadro
+        function fitTabuList() {
+            const ul = document.getElementById('tabuProhibitedList'), box = ul && ul.parentElement;
+            if(!ul || !box || !box.clientHeight) return;
+            ul.style.removeProperty('font-size');
+            let fs = parseFloat(getComputedStyle(ul).fontSize), n = 0;
+            while((box.scrollHeight > box.clientHeight + 1 || ul.scrollWidth > ul.clientWidth + 1) && fs > 16 && n++ < 40) { fs *= 0.94; ul.style.setProperty('font-size', fs + 'px', 'important'); }
+        }
+        window.addEventListener('resize', () => { const w = document.getElementById('tabuTargetWord'); if(w && w.offsetParent) fitTabuWord(w); });
 
         // --- CARGA DE GOOGLE SHEETS ---
         // Se ejecuta de inmediato (no se espera a window.onload, que retrasaría el fetch
@@ -8902,7 +8939,19 @@
             },
             disable() { this.setEnabled(false); showToast('Automático desactivado (se reactiva en Ajustes).', 'info', 3500); },
             resetExcluded() { this.s().excluded = []; persistNow(true); showToast('Minijuegos saltados restaurados.', 'ok'); },
+            toggleBtn() {
+                if(config.autoMode === false) { this.setEnabled(true); showToast('Automático activado.', 'ok'); } else this.pause();
+            },
+            renderBtn() {
+                const b = document.getElementById('autoModeBtn'); if(!b) return;
+                const off = config.autoMode === false, paused = !off && !!(state.auto && state.auto.paused);
+                b.className = off ? 'off' : paused ? 'paused' : 'on';
+                b.querySelector('.am-icon').textContent = (off || paused) ? 'play_arrow' : 'pause';
+                b.querySelector('.am-text').textContent = off ? 'Auto apagado · activar' : paused ? 'Auto en pausa · reanudar' : 'Auto activo · pausar';
+                b.title = off ? 'Activar el modo automático' : paused ? 'Reanudar el modo automático' : 'Pausar el modo automático';
+            },
             renderTag() {
+                this.renderBtn();
                 const el = document.getElementById('autoTag'); if(!el) return;
                 const show = config.autoMode !== false && state.teams && state.teams.length && document.body.classList.contains('game-active') && !document.getElementById('resultsScreen')?.classList.contains('active');
                 if(!show) { el.style.display = 'none'; Presentation.broadcast('AUTO_STATUS', { text: '' }); return; }
