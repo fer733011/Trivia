@@ -1288,6 +1288,17 @@
         .diff-seg button[data-level]{border:2px solid var(--dc);color:var(--dc);background:transparent}
         .diff-seg button[data-level].active{background:var(--dc);color:var(--dcf);box-shadow:0 0 0 3px color-mix(in srgb,var(--dc) 30%,transparent)}
         #setupDifficultySeg{margin-top:8px}
+        .mini-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+        .mini-chip{width:auto;min-height:0;padding:6px 14px;border-radius:100px;border:2px solid var(--primary);background:transparent;color:var(--primary);font-weight:700;font-size:0.85rem;cursor:pointer;opacity:0.65}
+        .mini-chip.on{background:var(--primary);color:#fff;opacity:1}
+        #tabuScreen.screen{max-width:1150px}
+        .tabu-split{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:center;width:100%;margin-top:6px}
+        .tabu-left{text-align:center;min-width:0}
+        .tabu-right{display:flex;flex-direction:column;align-items:center;gap:12px}
+        body #tabuTimer.timer-text, body[data-theme] #tabuTimer.timer-text{font-size:clamp(4.5rem,9vw,8rem) !important;min-width:clamp(180px,22vw,280px);padding:24px !important;margin-bottom:0}
+        .tabu-actions{display:grid;grid-template-columns:1fr;gap:8px;width:100%;max-width:250px}
+        .tabu-actions button{padding:8px 12px !important;font-size:0.9rem !important;margin:0 !important}
+        @media (max-width: 760px){ .tabu-split{grid-template-columns:1fr} .tabu-left{order:2} .tabu-right{order:1} }
         #autoTag{position:fixed;left:10px;bottom:10px;z-index:950;display:none;align-items:center;gap:6px;max-width:calc(100vw - 20px);padding:5px 8px 5px 12px;border-radius:100px;background:rgba(20,20,30,0.82);color:#fff;font-size:0.74rem;font-weight:600;border:1px solid rgba(255,255,255,0.2);backdrop-filter:blur(6px)}
         #autoTag button{width:auto;min-height:0;padding:3px 8px;border-radius:100px;border:none;background:rgba(255,255,255,0.18);color:#fff;font-size:0.8rem;cursor:pointer}
         #autoPrompt{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.72);padding:16px}
@@ -1524,6 +1535,7 @@
                     <li><strong>Rebotes activados</strong> en las preguntas del tablero (se pueden desactivar en Ajustes).</li>
                     <li><strong>Dificultad al inicio de la partida,</strong> con botones de color según el nivel (también en Ajustes).</li>
                     <li><strong>Minijuegos:</strong> Pictionary, Charadas, Tabú, Acertijos, Stop y “Adivina la canción” (canciones del disco duro; recuerda la carpeta elegida). Las variantes YouTube y Drive de la canción quedan desactivadas (constante MINIGAMES_ENABLED).</li>
+                    <li><strong>Tabú en dos zonas</strong> (palabra y prohibidas a la izquierda; temporizador grande y botones a la derecha). <strong>Duración justa:</strong> en Pictionary, Charadas y Tabú solo el primer equipo elige el tiempo y los demás usan el mismo en esa ronda. <strong>Minijuegos activos</strong> visibles y editables en la pantalla de inicio.</li>
                     <li><strong>Fin de cada minijuego en automático:</strong> Pictionary, Charadas, Tabú y Adivina la canción, un turno por equipo; Stop, una ronda; Acertijos, 2 por equipo.</li>
                 </ul>
                 <h4><strong>v7.15.0 – Ajustes simplificados y dificultad por niveles</strong></h4>
@@ -2276,6 +2288,11 @@
             <div id="setupDifficultySeg" class="diff-seg"><button type="button" data-level="facil" onclick="setDifficultyLevel('facil')">Fácil</button><button type="button" data-level="intermedia" onclick="setDifficultyLevel('intermedia')">Intermedia</button><button type="button" data-level="dificil" onclick="setDifficultyLevel('dificil')">Difícil</button><button type="button" data-level="extremo" onclick="setDifficultyLevel('extremo')">Extremo</button></div>
             <p id="setupDifficultyHelp" class="settings-help" style="margin-top:6px;"></p>
         </div>
+        <div class="setup-group" style="text-align:center;">
+            <label style="text-align:center;">MINIJUEGOS EN ESTA PARTIDA</label>
+            <div id="setupMinis" class="mini-chips"></div>
+            <p class="settings-help" style="margin-top:6px;">Toca para activar o desactivar. Solo los activos salen en Pruebas especiales y en el modo automático.</p>
+        </div>
         <button id="btnStart" class="btn-primary" style="margin-top: 10px; opacity:0.6; pointer-events:none;" onclick="initGameFlow()" disabled>
             <span class="material-symbols-outlined loading-icon" style="font-size:1rem; vertical-align:middle;">autorenew</span> Cargando…
         </button>
@@ -2777,17 +2794,23 @@
                 <span id="tabuTeamPill" class="minigame-team-pill">Equipo</span>
                 <span class="minigame-cat-pill"><span class="material-symbols-outlined" style="font-size:1rem;">speaker_notes_off</span> Tabú</span>
             </div>
-            <div id="tabuTimer" class="timer-text" style="color:var(--incorrect-color);">60</div>
-            <div id="tabuTargetWord" class="game-word-text" style="font-size: 3.8rem; margin-bottom: 15px; letter-spacing: 0;">OBJETIVO</div>
-            <div style="background: rgba(128,128,128,0.1); border-radius: 16px; padding: 20px; max-width: 450px; margin: 0 auto 25px auto;">
-                <p style="font-size:0.85rem; color:var(--text-muted); text-transform:uppercase; margin-bottom:12px; font-weight:700;">⛔ Palabras prohibidas:</p>
-                <ul id="tabuProhibitedList" style="list-style:none; font-size:1.6rem; color:var(--text-main); line-height:1.6; font-weight:500;"></ul>
+            <div class="tabu-split">
+                <div class="tabu-left">
+                    <div id="tabuTargetWord" class="game-word-text" style="font-size: 3.8rem; margin-bottom: 15px; letter-spacing: 0;">OBJETIVO</div>
+                    <div style="background: rgba(128,128,128,0.1); border-radius: 16px; padding: 20px; max-width: 450px; margin: 0 auto;">
+                        <p style="font-size:0.85rem; color:var(--text-muted); text-transform:uppercase; margin-bottom:12px; font-weight:700;">⛔ Palabras prohibidas:</p>
+                        <ul id="tabuProhibitedList" style="list-style:none; font-size:1.6rem; color:var(--text-main); line-height:1.6; font-weight:500;"></ul>
+                    </div>
+                </div>
+                <div class="tabu-right">
+                    <div id="tabuTimer" class="timer-text" style="color:var(--incorrect-color);">60</div>
+                    <div class="tabu-actions">
+                        <button class="btn-correct" style="border-radius:100px;" onclick="Minigames.Tabu.handleWord(true)"><span class="material-symbols-outlined" style="vertical-align:middle; font-size:1.1rem;">check</span> Correcta (5 pts)</button>
+                        <button class="btn-incorrect" style="border-radius:100px;" onclick="Minigames.Tabu.handleWord(false)"><span class="material-symbols-outlined" style="vertical-align:middle; font-size:1.1rem;">skip_next</span> Saltar / Error</button>
+                        <button class="btn-secondary btn-terminar-tiempo" onclick="Minigames.Tabu.finish()">⏹ Terminar tiempo</button>
+                    </div>
+                </div>
             </div>
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; max-width:500px; margin:0 auto;">
-                <button class="btn-correct" style="border-radius:100px; padding:14px;" onclick="Minigames.Tabu.handleWord(true)"><span class="material-symbols-outlined" style="vertical-align:middle;">check</span> Correcta (5 pts)</button>
-                <button class="btn-incorrect" style="border-radius:100px; padding:14px;" onclick="Minigames.Tabu.handleWord(false)"><span class="material-symbols-outlined" style="vertical-align:middle;">skip_next</span> Saltar / Error</button>
-            </div>
-            <button class="btn-secondary btn-terminar-tiempo" style="margin-top: 15px;" onclick="Minigames.Tabu.finish()">⏹ Terminar tiempo</button>
         </div>
         <div id="tabuResultsArea" style="display:none; width: 100%;">
             <h3 style="text-align:center; margin-bottom:15px;">Resultados de la ronda</h3>
@@ -4176,6 +4199,29 @@
         // Variantes de "Adivina la Canción" desactivadas por ahora: el código se conserva, solo se ocultan sus botones.
         const SONG_LOCAL_DRIVE_ENABLED = false;
         // Minijuegos disponibles en Pruebas especiales. Activos: Pictionary, Charadas, Tabú, Acertijos, Stop y Adivina la canción (local). Apagadas: las variantes YouTube y Drive (el código se conserva).
+        // Duración justa: el primer equipo del turno elige el tiempo y los demás usan la misma duración en esa ronda.
+        const MiniTime = {
+            lock: null,
+            isLocked(g) { return !!this.lock && this.lock.game === g; },
+            set(g, sec) { if(!this.isLocked(g)) this.lock = { game: g, seconds: sec }; },
+            seconds(g, fallback) { return this.isLocked(g) ? this.lock.seconds : fallback; },
+            applyUI(g, btnId) {
+                const row = document.getElementById(btnId)?.parentElement; if(!row) return;
+                let note = document.getElementById(g + 'TimeNote');
+                if(!note) { note = document.createElement('p'); note.id = g + 'TimeNote'; note.style.cssText = 'text-align:center; font-weight:700; margin-bottom:15px;'; row.parentElement.insertBefore(note, row); }
+                const lk = this.isLocked(g);
+                row.style.display = lk ? 'none' : 'flex'; note.style.display = lk ? 'block' : 'none';
+                if(lk) note.textContent = `⏱ Duración fija en esta ronda: ${this.lock.seconds} s (la eligió el primer equipo)`;
+            }
+        };
+        const MINI_LIST = [['pictionary','Pictionary'],['charadas','Charadas'],['tabu','Tabú'],['stop','Stop'],['acertijos','Acertijos'],['cancionLocal','Adivina la canción']];
+        // Un minijuego está en juego si el código lo permite y no se apagó en la pantalla de inicio.
+        function miniOn(k) { return !!MINIGAMES_ENABLED[k] && (config.minigamesActive || {})[k] !== false; }
+        function toggleMini(k) { config.minigamesActive = config.minigamesActive || {}; config.minigamesActive[k] = !miniOn(k); renderSetupMinis(); try { persistNow(true); } catch(e) {} }
+        function renderSetupMinis() {
+            const el = document.getElementById('setupMinis'); if(!el) return;
+            el.innerHTML = MINI_LIST.filter(([k]) => MINIGAMES_ENABLED[k]).map(([k, n]) => `<button type="button" class="mini-chip ${miniOn(k) ? 'on' : ''}" onclick="toggleMini('${k}')">${miniOn(k) ? '✓ ' : ''}${n}</button>`).join('');
+        }
         const MINIGAMES_ENABLED = { pictionary:true, charadas:true, tabu:true, acertijos:true, stop:true, cancionYT:false, cancionLocal:true, cancionDrive:false };
         const DEFAULT_YT_API_KEY = 'AIzaSyATfHuOsWdwsFlGAg2NN9P4A0xlau6LKZY';
         function getSavedYtApiKey() { try { return localStorage.getItem('trivia_yt_api_key') || DEFAULT_YT_API_KEY; } catch(e) { return DEFAULT_YT_API_KEY; } }
@@ -4194,7 +4240,7 @@
         function getSavedDriveParentFolderId() { try { return localStorage.getItem('trivia_drive_parent_folder') || ''; } catch(e) { return ''; } }
         function saveDriveParentFolderId(id) { try { localStorage.setItem('trivia_drive_parent_folder', id || ''); } catch(e) {} }
 
-        let config = { teamsCount: 3, ptsCorrect: 10, ptsRebound: 5, ptsChallengeMax: 50, ptsMultiple: 10, allowDouble: true, allowFifty: true, allowDoN: true, allowRebounds: true, autoMode: true, autoRoundsC: 3, autoRoundsM: 3, cancionLocalPath: '/Users/fernandoros/Trivia/Trivia music', isDouble: false, isDoubleOrNothing: false, isFiftyFifty: false, timeQuestion: 30, timeAcertijos: 90, timeMultiple: 30, timePictionary: 60, timeTabu: 60, timeStop: 120, timeCharadas: 60, ptsPicFacil: 2, ptsPicIntermedia: 3, ptsPicDificil: 10, ptsChaFacil: 2, ptsChaIntermedia: 3, ptsChaDificil: 10, ptsTabu: 5, ptsStopUnique: 10, ptsStopRepeated: 5, soundEnabled: true, streakThreshold: 3, streakMultiplier: 1.5, streakStep: 2, streakIncrement: 0.5, streakShieldAt: 6, easyMode: false, difficultyLevel: 'dificil', diceEnabled: false, ytApiKey: getSavedYtApiKey(), driveApiKey: getSavedDriveApiKey(), driveParentFolderId: getSavedDriveParentFolderId(), ptsCancionMax: 10, ptsCancionMin: 1, timeCancionMax: 30, timeCancionRound: 120, cancionStartOffset: 35, cancionSkipIntro: true, cancionSkipIntroMax: 20 };
+        let config = { teamsCount: 3, ptsCorrect: 10, ptsRebound: 5, ptsChallengeMax: 50, ptsMultiple: 10, allowDouble: true, allowFifty: true, allowDoN: true, allowRebounds: true, minigamesActive: { pictionary:true, charadas:true, tabu:true, stop:true, acertijos:true, cancionLocal:true }, autoMode: true, autoRoundsC: 3, autoRoundsM: 3, cancionLocalPath: '/Users/fernandoros/Trivia/Trivia music', isDouble: false, isDoubleOrNothing: false, isFiftyFifty: false, timeQuestion: 30, timeAcertijos: 90, timeMultiple: 30, timePictionary: 60, timeTabu: 60, timeStop: 120, timeCharadas: 60, ptsPicFacil: 2, ptsPicIntermedia: 3, ptsPicDificil: 10, ptsChaFacil: 2, ptsChaIntermedia: 3, ptsChaDificil: 10, ptsTabu: 5, ptsStopUnique: 10, ptsStopRepeated: 5, soundEnabled: true, streakThreshold: 3, streakMultiplier: 1.5, streakStep: 2, streakIncrement: 0.5, streakShieldAt: 6, easyMode: false, difficultyLevel: 'dificil', diceEnabled: false, ytApiKey: getSavedYtApiKey(), driveApiKey: getSavedDriveApiKey(), driveParentFolderId: getSavedDriveParentFolderId(), ptsCancionMax: 10, ptsCancionMin: 1, timeCancionMax: 30, timeCancionRound: 120, cancionStartOffset: 35, cancionSkipIntro: true, cancionSkipIntroMax: 20 };
         let state = { db: [], categories: {}, catNames: [], teams: [], currentTurn: null, activeCat: null, activeQ: null, challenges: [], picPools: { facil: [], intermedia: [], dificil: [] }, charadasPools: { facil: [], intermedia: [], dificil: [] }, tabuPools: {}, tabuCategories: new Set(["Aleatoria"]), teamPools: {}, multiplePool: [], acertijosPool: [], stopCategories: [], stopLetters: [], history: [], undoStack: [], gameLog: [], lastScoreUpdated: null, lastScoreDelta: null, roundRespondedCount: 0, roundStartTurn: null, blockedCategories: [], scoreHistory: [], chaosModeActive: false, chaosModeRemaining: 0, chaosCardGatePending: false, chaosModeUsed: false, chaosDoneTeams: [], songCategories: [], songPlaylistIds: {}, songPools: {}, driveSongCategories: [], driveFolderIds: {}, drivePools: {}, driveCategoriesLoaded: false, wildcardLog: [] };
 
         /**
@@ -4281,7 +4327,7 @@
             return payload;
         }
         function hydrateSession(payload) {
-            setTimeout(() => { try { updateDifficultyButtons(); Auto.renderTag(); } catch(e) {} }, 0);
+            setTimeout(() => { try { updateDifficultyButtons(); renderSetupMinis(); Auto.renderTag(); } catch(e) {} }, 0);
             if(!payload?.state || !payload?.config) throw new Error('Archivo de partida inválido.');
             config = { ...config, ...payload.config };
             if(payload.config.easyMode && !payload.config.difficultyLevel) config.difficultyLevel = 'facil'; // partidas guardadas con el antiguo "Modo fácil"
@@ -5379,6 +5425,7 @@
                 init() {
                     playSoundEffect('transition');
                     if(state.currentTurn === null) { showToast("Asigna un turno antes de iniciar.", "warn"); return; }
+                    MiniTime.lock = null;
                     this.reset();
                     this.updateDifficultyLabels();
                     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -5404,9 +5451,10 @@
                     gameTimer.stop();
                     document.getElementById('picSetupArea').style.display = 'block'; document.getElementById('picGameArea').style.display = 'none'; document.getElementById('picResultsArea').style.display = 'none'; document.getElementById('btnSavePictionary').style.display = 'none';
                     this.correct = []; this.incorrect = []; this.score = 0;
-                    this.setTime(config.timePictionary); this.setDifficulty('facil'); this.updateDifficultyLabels();
+                    this.setTime(MiniTime.seconds('pictionary', config.timePictionary)); MiniTime.applyUI('pictionary', 'btnPic60'); this.setDifficulty('facil'); this.updateDifficultyLabels();
                 },
                 start() {
+                    MiniTime.set('pictionary', this.selectedTime);
                     this.currentCat = document.getElementById('picDifficultySelect').value;
                     this.correct = []; this.incorrect = []; this.score = 0;
                     document.getElementById('picSetupArea').style.display = 'none'; document.getElementById('picResultsArea').style.display = 'none'; document.getElementById('btnSavePictionary').style.display = 'none';
@@ -5456,6 +5504,7 @@
                 init() {
                     playSoundEffect('transition');
                     if(state.currentTurn === null) { showToast("Asigna un turno antes de iniciar.", "warn"); return; }
+                    MiniTime.lock = null;
                     this.reset();
                     this.updateDifficultyLabels();
                     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -5484,9 +5533,10 @@
                     document.getElementById('chaResultsArea').style.display = 'none'; 
                     document.getElementById('btnSaveCharadas').style.display = 'none';
                     this.correct = []; this.incorrect = []; this.score = 0;
-                    this.setTime(config.timeCharadas); this.setDifficulty('facil'); this.updateDifficultyLabels();
+                    this.setTime(MiniTime.seconds('charadas', config.timeCharadas)); MiniTime.applyUI('charadas', 'btnCha60'); this.setDifficulty('facil'); this.updateDifficultyLabels();
                 },
                 start() {
+                    MiniTime.set('charadas', this.selectedTime);
                     this.currentCat = document.getElementById('chaDifficultySelect').value;
                     this.correct = []; this.incorrect = []; this.score = 0;
                     document.getElementById('chaSetupArea').style.display = 'none'; 
@@ -5558,6 +5608,7 @@
                     const selectCat = document.getElementById('tabuCategorySelect');
                     selectCat.innerHTML = [...state.tabuCategories].map(cat => `<option value="${cat}">${cat}</option>`).join('');
                     selectCat.value = "Aleatoria";
+                    MiniTime.lock = null;
                     this.reset();
                     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
                     document.getElementById('tabuScreen').classList.add('active');
@@ -5573,9 +5624,10 @@
                 reset() {
                     gameTimer.stop();
                     document.getElementById('tabuSetupArea').style.display = 'block'; document.getElementById('tabuGameArea').style.display = 'none'; document.getElementById('tabuResultsArea').style.display = 'none';
-                    this.correct = []; this.incorrect = []; this.score = 0; this.setTime(config.timeTabu);
+                    this.correct = []; this.incorrect = []; this.score = 0; this.setTime(MiniTime.seconds('tabu', config.timeTabu)); MiniTime.applyUI('tabu', 'btnTabu60');
                 },
                 start() {
+                    MiniTime.set('tabu', this.selectedTime);
                     let cat = document.getElementById('tabuCategorySelect').value;
                     this.correct = []; this.incorrect = []; this.score = 0;
                     document.getElementById('tabuSetupArea').style.display = 'none';
@@ -8760,7 +8812,7 @@
                 { id: 'stop', name: 'Stop', rule: 'Una ronda con todos los equipos.', run() { Minigames.Stop.init(); }, exit() { Minigames.Stop.exit(); } },
                 { id: 'acertijos', name: 'Acertijos', rule: '2 acertijos por equipo.', run() { Minigames.Acertijos.init(); }, exit() { Minigames.Acertijos.exit(); } },
                 { id: 'cancion', name: 'Adivina la canción', rule: 'Juega un turno por equipo.', run() { Minigames.CancionLocal.init(); }, exit() { Minigames.CancionLocal.exit(false); } }
-            ].filter(m => MINIGAMES_ENABLED[m.id === 'cancion' ? 'cancionLocal' : m.id]),
+            ],
             // Cuenta turnos del minijuego en curso; devuelve true cuando ya jugó cada equipo (perTeam veces).
             miniTurnDone(perTeam) { if(!this.miniRunning()) return false; const s = this.s(); s.miniTurns = (s.miniTurns || 0) + 1; return s.miniTurns >= state.teams.length * (perTeam || 1); },
             s() { if(!state.auto) state.auto = { paused: false, idx: 0, cycle: 1, running: false, phaseType: null, bag: [], excluded: [], pick: null, skipMini: false }; return state.auto; },
@@ -8776,7 +8828,7 @@
             short(p) { return p.t === 'cerrada' ? `cerrada ${p.n}/${p.of}` : p.t === 'multiple' ? `múltiple ${p.n}/${p.of}` : 'minijuego'; },
             locksBoard() { return this.active() && this.s().running && this.s().phaseType === 'cerrada'; },
             miniRunning() { return this.active() && this.s().running && this.s().phaseType === 'mini'; },
-            available() { const ex = this.s().excluded; return this.REG.filter(m => !ex.includes(m.id)); },
+            available() { const ex = this.s().excluded; return this.REG.filter(m => !ex.includes(m.id) && miniOn(m.id === 'cancion' ? 'cancionLocal' : m.id)); },
             pickMini() {
                 const s = this.s(), av = this.available(); if(!av.length) { s.pick = null; return null; }
                 s.bag = s.bag.filter(id => av.some(m => m.id === id)); if(!s.bag.length) s.bag = av.map(m => m.id);
@@ -8866,13 +8918,13 @@
             playSoundEffect('transition');
             toggleInterfaceOverlays(false); let cM=document.getElementById('minigamesContainer'), cO=document.getElementById('otherChallengesContainer'); cM.innerHTML=''; cO.innerHTML='';
             const bS = "color:white; font-weight:bold; border:none; font-size:0.95rem; padding:12px 20px;";
-            if(MINIGAMES_ENABLED.pictionary) cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, #a855f7, #6366f1); ${bS}" onclick="Minigames.Pictionary.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">draw</span> PICTIONARY</div>`;
-            if(MINIGAMES_ENABLED.charadas) cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, #f59e0b, #d97706); ${bS}" onclick="Minigames.Charadas.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">directions_run</span> CHARADAS</div>`;
-            if(MINIGAMES_ENABLED.tabu) cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, var(--incorrect-color), #f97316); ${bS}" onclick="Minigames.Tabu.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">speaker_notes_off</span> TABÚ</div>`;
-            if(MINIGAMES_ENABLED.acertijos) cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, var(--correct-color), #059669); ${bS}" onclick="Minigames.Acertijos.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">psychology</span> ACERTIJOS</div>`;
-            if(MINIGAMES_ENABLED.stop) cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, var(--incorrect-color), #e11d48); ${bS}" onclick="Minigames.Stop.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">front_hand</span> STOP!</div>`;
+            if(miniOn('pictionary')) cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, #a855f7, #6366f1); ${bS}" onclick="Minigames.Pictionary.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">draw</span> PICTIONARY</div>`;
+            if(miniOn('charadas')) cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, #f59e0b, #d97706); ${bS}" onclick="Minigames.Charadas.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">directions_run</span> CHARADAS</div>`;
+            if(miniOn('tabu')) cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, var(--incorrect-color), #f97316); ${bS}" onclick="Minigames.Tabu.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">speaker_notes_off</span> TABÚ</div>`;
+            if(miniOn('acertijos')) cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, var(--correct-color), #059669); ${bS}" onclick="Minigames.Acertijos.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">psychology</span> ACERTIJOS</div>`;
+            if(miniOn('stop')) cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, var(--incorrect-color), #e11d48); ${bS}" onclick="Minigames.Stop.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">front_hand</span> STOP!</div>`;
             if(MINIGAMES_ENABLED.cancionYT) cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, #ec4899, #db2777); ${bS}" onclick="Minigames.Cancion.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">music_note</span> ADIVINA LA CANCIÓN</div>`;
-            if(MINIGAMES_ENABLED.cancionLocal) {
+            if(miniOn('cancionLocal')) {
                 cM.innerHTML += `<div class="tooltip" style="background:linear-gradient(135deg, #db2777, #831843); ${bS}" onclick="Minigames.CancionLocal.init()"><span class="material-symbols-outlined" style="vertical-align:middle; margin-right:6px;">library_music</span> ADIVINA LA CANCIÓN</div>`;
             }
             if(SONG_LOCAL_DRIVE_ENABLED) {
@@ -9035,6 +9087,6 @@
             </div>
         </div>
     </div>
-    <script>try { updateDifficultyButtons(); } catch(e) {}</script>
+    <script>try { updateDifficultyButtons(); renderSetupMinis(); } catch(e) {}</script>
 </body>
 </html>
