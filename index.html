@@ -1335,7 +1335,23 @@
             box-shadow: 0 0 0 4px var(--primary), 0 10px 24px rgba(0,0,0,0.3);
             transform: translateY(-3px);
         }
-        #pjSongCategoryBoard { display:none; flex-direction:column; align-items:center; gap:18px; width:100%; max-width:1100px; }
+        #pjSongCategoryBoard { display:none; flex-direction:column; align-items:center; gap:18px; width:100%; max-width:1700px; max-height:92vh; overflow-y:auto; scrollbar-width:none; }
+        #pjSongCategoryBoard::-webkit-scrollbar { display:none; }
+        /* Tarjetas de categoría estilo Spotify (collage de carátulas) */
+        .song-cat-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:16px; width:100%; margin-bottom:16px; }
+        .song-cat-card { position:relative; aspect-ratio:1/1; border-radius:14px; overflow:hidden; cursor:pointer; background:#111; box-shadow:0 8px 22px rgba(0,0,0,0.35); transition:transform 0.2s cubic-bezier(0.4,0,0.2,1), box-shadow 0.2s; }
+        .song-cat-card:hover { transform:translateY(-4px) scale(1.02); }
+        .song-cover-grid { position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; }
+        .song-cover-grid img, .song-cover-single img { width:100%; height:100%; object-fit:cover; display:block; }
+        .song-cover-single { position:absolute; inset:0; }
+        .song-cover-fallback { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#fff; }
+        .song-cover-fallback .material-symbols-outlined { font-size:3.8rem; opacity:0.85; }
+        .song-cat-name { position:absolute; left:0; right:0; bottom:0; padding:30px 12px 11px; background:linear-gradient(transparent, rgba(0,0,0,0.88)); color:#fff; font-weight:800; font-size:1rem; line-height:1.15; text-shadow:0 1px 4px rgba(0,0,0,0.6); text-align:left; }
+        .song-cat-card.song-cat-selected { box-shadow:0 0 0 4px var(--primary), 0 12px 30px rgba(0,0,0,0.45); transform:translateY(-3px) scale(1.03); }
+        /* Versión del proyector: tarjetas grandes, centradas y bien separadas */
+        .song-cat-grid.pj { display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(14px, 2vw, 34px); width:100%; max-width:1700px; margin:0; }
+        .song-cat-grid.pj .song-cat-card { width:var(--song-card-size, 220px); flex:0 0 auto; cursor:default; }
+        .song-cat-grid.pj .song-cat-name { font-size:1.15rem; padding:36px 14px 13px; }
         #pjSongCategoryBoard h2 { margin:0; }
 
         #pjSongView { display:none; flex-direction:column; align-items:center; gap:8px; width:100%; max-width:820px; }
@@ -1496,7 +1512,7 @@
     <div id="streakBanner"><span id="streakBannerText"></span></div>
 
     <div style="position: fixed; bottom: 12px; right: 24px; font-size: 0.75rem; color: var(--text-muted); opacity: 0.8; font-weight: 400; letter-spacing: 0.3px; z-index: 5000;">
-        © 2026 Fernando Ros • <span onclick="document.getElementById('changelogModal').style.display='block'" style="cursor:pointer; text-decoration:underline; font-weight:500; color:var(--secondary);">Versión 7.16.0</span>
+        © 2026 Fernando Ros • <span onclick="document.getElementById('changelogModal').style.display='block'" style="cursor:pointer; text-decoration:underline; font-weight:500; color:var(--secondary);">Versión 7.17.0</span>
     </div>
 
     <!-- Indicador LED discreto de "Modo fácil" — solo visible para el
@@ -1545,6 +1561,14 @@
             <button onclick="document.getElementById('changelogModal').style.display='none'" style="background:none; border:none; color:var(--text-main); font-size:1.6rem; padding:0; width:auto;">×</button>
         </div>
         <div>
+            <div class="changelog-version">
+                <h4><strong>v7.17.0 – Música según la duración y categorías de canciones estilo Spotify</strong></h4>
+                <ul>
+                    <li><strong>Música por duración:</strong> la música de fondo se toma de las subcarpetas <code>Sound/30</code>, <code>Sound/60</code>, <code>Sound/90</code> y <code>Sound/180</code> según los segundos de cada pregunta o reto (Acertijos de 90 s → carpeta 90, etc.). Si una canción termina antes de tiempo, se encadena otra.</li>
+                    <li><strong>Rotación sin repetir:</strong> dentro de cada carpeta suenan todas las canciones antes de repetir ninguna.</li>
+                    <li><strong>Adivina la canción:</strong> las categorías son tarjetas cuadradas con un collage de las carátulas de esa carpeta; en el proyector se ven grandes, centradas y bien separadas, y se resalta la elegida.</li>
+                </ul>
+            </div>
             <div class="changelog-version">
                 <h4><strong>v7.16.0 – Modo automático, rebotes, dificultad al inicio y Adivina la canción</strong></h4>
                 <ul>
@@ -1922,7 +1946,7 @@
     
    <div id="infoModal" style="display: none; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--surface); padding: 28px; border-radius: 20px; border: 1px solid var(--border-color); animation: modalPop 0.22s cubic-bezier(0.4,0,0.2,1); z-index: 10000; width: 90%; max-width: 340px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
     <p style="color: var(--primary); font-weight: 700; margin-bottom: 6px; font-size: 1.5rem;">Trivia Cultural</p>
-    <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 20px;">Versión 7.16.0</p>
+    <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 20px;">Versión 7.17.0</p>
     <p style="margin-bottom: 8px; font-size: 0.95rem; font-weight: 600;">Desarrollado por Fernando Ros</p>
     <p style="margin-bottom: 20px; font-size: 0.9rem;">
         <a href="mailto:rosfernando@gmail.com" style="color: var(--primary); text-decoration: none; display:inline-flex; align-items:center; gap:5px;">
@@ -3533,7 +3557,7 @@
                     case 'MINIGAME_FEEDBACK': Projector.minigameFeedback(payload); break;
                     case 'STOP_MINIGAME':   Projector.showBoard({ teams: Projector.teams, currentTurn: Projector.currentTurn }); break;
                     case 'PLAY_SOUND':      playSoundEffect(payload.type); break;
-                    case 'PLAY_MUSIC':      playMusic(payload.type, payload.track); break;
+                    case 'PLAY_MUSIC':      playMusic(payload.type, payload.track, payload.seconds); break;
                     case 'STOP_MUSIC':      stopMusic(); break;
                     case 'DICE_ROLL':       Projector.rollDice(payload); break;
                     case 'PLAY_DICE_SOUND': scheduleDiceSound(payload.file); break;
@@ -3656,9 +3680,15 @@
                 const titleEl = document.getElementById('pjSongCategoryTitle');
                 if(titleEl) titleEl.textContent = payload.title || '🎵 Elige una categoría';
                 const grid = document.getElementById('pjSongCategoryGrid');
-                if(grid) grid.innerHTML = (payload.categories || []).map(c =>
-                    `<div class="category-card ${c.style}"><div style="font-size:1.8rem; margin-bottom:2px;" class="material-symbols-outlined icon-anim-generic">music_note</div><div class="category-title">${c.name}</div></div>`
-                ).join('');
+                if(!grid) return;
+                const cats = payload.categories || [];
+                const n = cats.length;
+                grid.className = 'song-cat-grid pj';
+                grid.style.cssText = '';
+                // Más grandes cuantas menos categorías haya, siempre cabiendo en pantalla
+                grid.style.setProperty('--song-card-size', n <= 4 ? 'min(22vw, 38vh)' : n <= 8 ? 'min(19vw, 28vh)' : 'min(16vw, 21vh)');
+                grid.innerHTML = cats.map(c => songCategoryCardHTML(c.name, c.style, c.covers)).join('');
+                if(payload.selected) [...grid.querySelectorAll('.song-cat-card')].forEach(el => el.classList.toggle('song-cat-selected', el.dataset.cat === payload.selected));
             },
             // Réplica exacta del "modo foco" del moderador: en vez de tapar
             // el tablero con un cartel aparte, resalta con halo la categoría
@@ -4175,22 +4205,93 @@
         
         // --- MÚSICA DE FONDO ---
         let bgMusic = new Audio();
-        const musicQuestions = ["Sound/1.mp3", "Sound/2.mp3", "Sound/3.mp3", "Sound/4.mp3"];
-        
-        function playMusic(type = 'question', specificTrack = null) { 
-            if(Presentation.isConnected()) { Presentation.broadcast('PLAY_MUSIC', { type, track: specificTrack }); return; }
-            if (type === 'minigame' && specificTrack) {
-                bgMusic.src = specificTrack;
-            } else {
-                bgMusic.src = musicQuestions[Math.floor(Math.random() * musicQuestions.length)]; 
-            }
-            bgMusic.volume = 0.5; 
-            bgMusic.play().catch(e=>{}); 
+// Música de reserva (carpeta raíz Sound/) por si las subcarpetas por duración no se encuentran.
+const musicQuestions = ["Sound/1.mp3", "Sound/2.mp3", "Sound/3.mp3", "Sound/4.mp3"];
+
+/* ════════════════════════════════════════════════════════════════
+   MÚSICA DE FONDO POR DURACIÓN — carpetas Sound/30, Sound/60, Sound/90, Sound/180
+   Cada subcarpeta guarda canciones de esa duración. Al empezar una pregunta o reto de N segundos
+   se elige la carpeta que corresponde (la más pequeña que cubra N) y se van rotando las canciones
+   sin repetir hasta agotarlas todas ("bolsa" por carpeta).
+   El navegador no puede listar carpetas: se detectan probando los archivos numerados
+   Sound/<carpeta>/1.mp3 … <MUSIC_MAX_INDEX>.mp3 (con numeración global o por carpeta, da igual).
+   Si tus archivos tienen otros nombres, lístalos a mano en MUSIC_MANUAL. */
+const MUSIC_DURATIONS = [30, 60, 90, 180];
+const MUSIC_FOLDER_NAME = { 30: '30', 60: '60', 90: '90', 180: '180' }; // nombre real de cada subcarpeta dentro de Sound/
+const MUSIC_MAX_INDEX = 60;       // número de archivo más alto que se busca en cada carpeta
+const MUSIC_MANUAL = {};          // opcional, p.ej.: { 30: ['Sound/30/tema-a.mp3', 'Sound/30/tema-b.mp3'] }
+const musicLib = { 30: [], 60: [], 90: [], 180: [] };
+const musicBag = {};              // bolsa de rotación por carpeta
+let musicLastPlayed = null;
+let musicEndAt = 0;               // instante (ms) en que debe terminar la música de la ronda
+let musicErrorCount = 0;
+
+function discoverMusic() {
+    MUSIC_DURATIONS.forEach(d => {
+        const manual = MUSIC_MANUAL[d];
+        if (manual && manual.length) { manual.forEach(src => { if (!musicLib[d].includes(src)) musicLib[d].push(src); }); return; }
+        for (let n = 1; n <= MUSIC_MAX_INDEX; n++) {
+            const src = `Sound/${MUSIC_FOLDER_NAME[d]}/${n}.mp3`;
+            const a = new Audio(); a.preload = 'metadata';
+            a.addEventListener('loadedmetadata', () => { if (!musicLib[d].includes(src)) musicLib[d].push(src); }, { once: true });
+            a.src = src;
         }
-        function stopMusic() {
-            if(Presentation.isConnected()) { Presentation.broadcast('STOP_MUSIC', {}); return; }
-            if (!bgMusic.paused) { bgMusic.pause(); bgMusic.currentTime = 0; }
-        }
+    });
+}
+discoverMusic();
+
+// Carpeta que corresponde a una duración: la más pequeña que la cubra (45 s → 60, 120 s → 180).
+function musicFolderFor(seconds) {
+    for (const d of MUSIC_DURATIONS) if (seconds <= d) return d;
+    return MUSIC_DURATIONS[MUSIC_DURATIONS.length - 1];
+}
+function pickMusicTrack(seconds) {
+    const folder = musicFolderFor(seconds);
+    // Si esa carpeta está vacía se usa la más cercana con canciones (primero las más largas, luego las cortas)
+    const order = [folder, ...MUSIC_DURATIONS.filter(d => d > folder), ...MUSIC_DURATIONS.filter(d => d < folder).reverse()];
+    const f = order.find(d => musicLib[d].length);
+    if (f == null) return musicQuestions[Math.floor(Math.random() * musicQuestions.length)];
+    let bag = musicBag[f];
+    if (!bag || !bag.length) {
+        bag = musicBag[f] = [...musicLib[f]].sort(() => Math.random() - 0.5);
+        // al reponer la bolsa, que la primera no sea la que acaba de sonar
+        if (bag.length > 1 && bag[bag.length - 1] === musicLastPlayed) { const l = bag.length - 1; [bag[0], bag[l]] = [bag[l], bag[0]]; }
+    }
+    const pick = bag.pop();
+    musicLastPlayed = pick;
+    return pick;
+}
+
+function playMusic(type = 'question', specificTrack = null, seconds = null) {
+    if(Presentation.isConnected()) { Presentation.broadcast('PLAY_MUSIC', { type, track: specificTrack, seconds }); return; }
+    bgMusic.onended = null; bgMusic.onerror = null; musicErrorCount = 0;
+    if (seconds) {
+        // Música por duración: se elige según los segundos de la ronda y, si la canción
+        // se acaba antes de tiempo, se encadena otra hasta completar la ronda.
+        musicEndAt = Date.now() + seconds * 1000;
+        bgMusic.src = pickMusicTrack(seconds);
+        bgMusic.onended = () => {
+            const remaining = (musicEndAt - Date.now()) / 1000;
+            if (remaining > 1.5) { bgMusic.src = pickMusicTrack(remaining); bgMusic.play().catch(()=>{}); }
+        };
+        // Si un archivo no carga, se prueba con otro (máx. 3 intentos seguidos)
+        bgMusic.onerror = () => {
+            if (musicErrorCount++ >= 3 || !musicEndAt) return;
+            bgMusic.src = pickMusicTrack(Math.max(5, (musicEndAt - Date.now()) / 1000)); bgMusic.play().catch(()=>{});
+        };
+    } else if (specificTrack) {
+        musicEndAt = 0; bgMusic.src = specificTrack;
+    } else {
+        musicEndAt = 0; bgMusic.src = musicQuestions[Math.floor(Math.random() * musicQuestions.length)];
+    }
+    bgMusic.volume = 0.5;
+    bgMusic.play().catch(e=>{});
+}
+function stopMusic() {
+    if(Presentation.isConnected()) { Presentation.broadcast('STOP_MUSIC', {}); return; }
+    bgMusic.onended = null; bgMusic.onerror = null; musicEndAt = 0;
+    if (!bgMusic.paused) { bgMusic.pause(); bgMusic.currentTime = 0; }
+}
 
         /**
          * ESTADO GLOBAL DE LA APLICACIÓN
@@ -5151,33 +5252,65 @@
         }
 
         /**
-         * TARJETAS DE CATEGORÍA DE CANCIÓN (compartidas por las 3 variantes
-         * de "Adivina la Canción": YouTube/Local/Drive) — reemplazan el
-         * <select> de siempre por tarjetas clicables reutilizando el mismo
-         * look que el tablero de preguntas (.category-card), y se reflejan
-         * en el proyector para que el público vea (y pueda señalar/votar)
-         * qué categoría jugar, no solo el moderador.
+         * TARJETAS DE CATEGORÍA DE CANCIÓN (compartidas por las 3 variantes de "Adivina la Canción").
+         * Estilo Spotify: cada categoría es una tarjeta cuadrada con un collage 2×2 de carátulas reales
+         * (leídas del ID3 de los MP3 de esa carpeta) y el nombre encima. También se reflejan en el proyector.
          */
         const SONG_CAT_STYLES = ['cat-geografia','cat-ciencias','cat-historia','cat-deportes','cat-arte','cat-espectaculos','cat-sincategoria','cat-mixed'];
+        const songCoverCache = {}; // categoría -> [dataURL de carátulas]
+        function songEsc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
         function songCategoryCardsData(categories) {
-            return (categories || []).map((name, i) => ({ name, style: SONG_CAT_STYLES[i % SONG_CAT_STYLES.length] }));
+            return (categories || []).map((name, i) => ({ name, style: SONG_CAT_STYLES[i % SONG_CAT_STYLES.length], covers: songCoverCache[name] || [] }));
         }
-        // Pinta las tarjetas dentro de containerId y engancha el clic de
-        // cada una a onPick(nombreCategoria). No incluye contador de
-        // "disponibles" (a diferencia de las categorías de trivia): estas
-        // categorías no se agotan por partida.
-        function renderSongCategoryCards(containerId, categories, onPick) {
+        function songCategoryCardHTML(name, style, covers) {
+            let art;
+            if (covers && covers.length >= 2) art = `<div class="song-cover-grid">${[0,1,2,3].map(i => `<img src="${covers[i % covers.length]}" alt="">`).join('')}</div>`;
+            else if (covers && covers.length === 1) art = `<div class="song-cover-single"><img src="${covers[0]}" alt=""></div>`;
+            else art = `<div class="song-cover-fallback ${style}"><span class="material-symbols-outlined">music_note</span></div>`;
+            return `<div class="song-cat-card" data-cat="${songEsc(name)}">${art}<div class="song-cat-name">${songEsc(name)}</div></div>`;
+        }
+        function renderSongCategoryCards(containerId, categories, onPick, selected) {
             const el = document.getElementById(containerId);
             if(!el) return;
-            const data = songCategoryCardsData(categories);
-            el.innerHTML = data.map(c => `<div class="category-card ${c.style}" data-cat="${c.name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"><div style="font-size:1.8rem; margin-bottom:2px;" class="material-symbols-outlined icon-anim-generic">music_note</div><div class="category-title">${c.name}</div></div>`).join('');
-            [...el.querySelectorAll('.category-card')].forEach(card => { card.onclick = () => onPick(card.dataset.cat); });
+            el.className = 'song-cat-grid';
+            el.innerHTML = songCategoryCardsData(categories).map(c => songCategoryCardHTML(c.name, c.style, c.covers)).join('');
+            [...el.querySelectorAll('.song-cat-card')].forEach(card => {
+                card.onclick = () => onPick(card.dataset.cat);
+                if(selected && card.dataset.cat === selected) card.classList.add('song-cat-selected');
+            });
         }
-        // Envía el mismo listado al proyector (SONG_CATEGORY_BOARD), que lo
-        // muestra de solo lectura en #pjSongCategoryBoard mientras el
-        // moderador sigue en la pantalla de configuración del minijuego.
-        function broadcastSongCategoryBoard(categories, title) {
-            Presentation.broadcast('SONG_CATEGORY_BOARD', { title: title || '🎵 Elige una categoría', categories: songCategoryCardsData(categories) });
+        function broadcastSongCategoryBoard(categories, title, selected) {
+            Presentation.broadcast('SONG_CATEGORY_BOARD', { title: title || '🎵 Elige una categoría', categories: songCategoryCardsData(categories), selected: selected || null });
+        }
+        // ── Carátulas para las tarjetas (lee el ID3 de unos pocos MP3 de cada carpeta) ──
+        async function makeCoverThumb(blob, size = 200) {
+            const bmp = await createImageBitmap(blob);
+            const c = document.createElement('canvas'); c.width = c.height = size;
+            const m = Math.min(bmp.width, bmp.height);
+            c.getContext('2d').drawImage(bmp, (bmp.width - m) / 2, (bmp.height - m) / 2, m, m, 0, 0, size, size);
+            if (bmp.close) bmp.close();
+            return c.toDataURL('image/jpeg', 0.75);
+        }
+        async function readFileCover(file) {
+            try {
+                const head = await file.slice(0, 10).arrayBuffer();
+                if (head.byteLength < 10) return null;
+                const dv = new DataView(head);
+                if (_id3ReadAscii(dv, 0, 3) !== 'ID3') return null;
+                const size = _id3ReadSynchsafe32(dv, 6) + 10;
+                const buf = await file.slice(0, Math.min(size, 4000000)).arrayBuffer();
+                const tags = extractID3Tags(buf);
+                return tags.cover ? await makeCoverThumb(tags.cover) : null;
+            } catch (e) { return null; }
+        }
+        async function loadCategoryCovers(files, max = 4) {
+            const out = [];
+            for (const f of [...files].sort(() => 0.5 - Math.random()).slice(0, 14)) {
+                if (out.length >= max) break;
+                const u = await readFileCover(f);
+                if (u && !out.includes(u)) out.push(u); // carátulas distintas (álbumes distintos)
+            }
+            return out;
         }
 
         const Minigames = {
@@ -5218,7 +5351,7 @@
                         document.getElementById('btnAcertijosCorrect').innerText = `¡Correcta! (+${config.ptsCorrect} pts)`;
 
                         autoScrollTo('acertijosScreen');
-                        playMusic('minigame', 'Sound/5.mp3');
+                        playMusic('minigame', null, config.timeAcertijos);
                         gameTimer.start(config.timeAcertijos, t => document.getElementById('acertijosTimer').innerText = t, () => this.onTimeUp(), 'minigame');
                     });
                 },
@@ -5361,7 +5494,7 @@
                         // el público jamás debe poder inspeccionar el mensaje
                         // para saber cuál es la correcta antes de tiempo.
                         Presentation.broadcast('REVEAL_OPTIONS', { options: this.options.map((o, i) => `${String.fromCharCode(65+i)}. ${o.text}`) });
-                        playMusic('minigame', 'Sound/6.mp3');
+                        playMusic('minigame', null, config.timeMultiple);
                         gameTimer.start(config.timeMultiple, t => document.getElementById('multipleTimer').innerText = t, () => this.handleTimeout(), 'normal');
                     }, timerStartDelay);
                     });
@@ -5481,7 +5614,7 @@
                     consumeChaosCardGate(() => {
                         document.getElementById('picGameArea').style.display = 'block'; (function(){const t=state.teams[state.currentTurn];const p=document.getElementById('picTeamPill');if(p&&t){p.textContent=t.emoji+' '+t.countryName;p.style.background=t.color||'var(--secondary)';}})();
                         this.setDifficulty(this.currentCat); autoScrollTo('pictionaryScreen'); 
-                        playMusic('minigame', 'Sound/7.mp3'); 
+                        playMusic('minigame', null, this.selectedTime); 
                         Presentation.broadcast('START_MINIGAME', { type: 'pictionary', teamIndex: state.currentTurn, timeSeconds: this.selectedTime });
                         gameTimer.start(this.selectedTime, t => document.getElementById('picTimer').innerText = t, () => { playSoundEffect('timeout'); recordHistory({ type:'timeout', title:'Tiempo agotado', detail:`Pictionary · ${teamLabel(state.currentTurn)}` }); this.finish(); }, 'minigame');
                     });
@@ -5565,7 +5698,7 @@
                     consumeChaosCardGate(() => {
                         document.getElementById('chaGameArea').style.display = 'block'; (function(){const t=state.teams[state.currentTurn];const p=document.getElementById('chaTeamPill');if(p&&t){p.textContent=t.emoji+' '+t.countryName;p.style.background=t.color||'var(--secondary)';}})(); 
                         this.setDifficulty(this.currentCat); autoScrollTo('charadasScreen'); 
-                        playMusic('minigame', 'Sound/7.mp3'); 
+                        playMusic('minigame', null, this.selectedTime); 
                         Presentation.broadcast('START_MINIGAME', { type: 'charadas', teamIndex: state.currentTurn, timeSeconds: this.selectedTime });
                         gameTimer.start(this.selectedTime, t => document.getElementById('chaTimer').innerText = t, () => { playSoundEffect('timeout'); recordHistory({ type:'timeout', title:'Tiempo agotado', detail:`Charadas · ${teamLabel(state.currentTurn)}` }); this.finish(); }, 'minigame');
                     });
@@ -5654,7 +5787,7 @@
                     consumeChaosCardGate(() => {
                         document.getElementById('tabuGameArea').style.display = 'block';
                         this.updateCorrectLabel(); this.nextWord(cat); autoScrollTo('tabuScreen'); 
-                        playMusic('minigame', 'Sound/8.mp3'); 
+                        playMusic('minigame', null, this.selectedTime); 
                         Presentation.broadcast('START_MINIGAME', { type: 'tabu', teamIndex: state.currentTurn, timeSeconds: this.selectedTime });
                         gameTimer.start(this.selectedTime, t => document.getElementById('tabuTimer').innerText = t, () => { playSoundEffect('timeout'); recordHistory({ type:'timeout', title:'Tiempo agotado', detail:`Tabú · ${teamLabel(state.currentTurn)}` }); this.finish(); }, 'minigame');
                     });
@@ -5744,7 +5877,7 @@
                     document.getElementById('btnStartStopTimer').disabled = true;
                     consumeChaosCardGate(() => {
                         document.getElementById('btnStopEndEarly').style.display = 'block'; document.getElementById('stopTimer').style.display = 'block';
-                        playMusic('minigame', 'Sound/5.mp3'); 
+                        playMusic('minigame', null, parseInt(document.getElementById('stopTimeInput').value) || config.timeStop); 
                         Presentation.broadcast('START_MINIGAME', { type: 'stop', teamIndex: state.currentTurn, timeSeconds: parseInt(document.getElementById('stopTimeInput').value) || 180, categories: this.currentCategories });
                         gameTimer.start(parseInt(document.getElementById('stopTimeInput').value) || 180, 
                             t => document.getElementById('stopTimer').innerText = t, 
@@ -5828,7 +5961,7 @@
                 },
                 selectCategory(cat) {
                     this.currentCat = cat;
-                    document.querySelectorAll('#cancionCategoryCards .category-card').forEach(el => el.classList.toggle('song-cat-selected', el.dataset.cat === cat));
+                    document.querySelectorAll('#cancionCategoryCards .song-cat-card').forEach(el => el.classList.toggle('song-cat-selected', el.dataset.cat === cat));
                     document.getElementById('btnCancionStart').disabled = false;
                 },
                 async start() {
@@ -6133,24 +6266,47 @@
                         if(h && (await h.queryPermission({ mode: 'read' })) === 'granted') { await LocalMusicLibrary.buildFromDirHandle(h); this.renderCategoryCards(); }
                     } catch(e) { console.warn('No se pudo reabrir la carpeta guardada', e); }
                 },
-                renderCategoryCards() {
+                renderCategoryCards(fromCovers) {
                     const status = document.getElementById('cancionLocalFolderStatus');
                     const btnStart = document.getElementById('btnCancionLocalStart');
                     if(LocalMusicLibrary.ready) {
                         const cats = Object.keys(LocalMusicLibrary.categories);
-                        renderSongCategoryCards('cancionLocalCategoryCards', cats, (cat) => this.selectCategory(cat));
-                        broadcastSongCategoryBoard(cats, '📁 Adivina la canción');
+                        renderSongCategoryCards('cancionLocalCategoryCards', cats, (cat) => this.selectCategory(cat), this.currentCat);
                         status.textContent = `✅ Carpeta "${LocalMusicLibrary.folderName || 'Music'}" cargada — ${cats.length} categoría(s) encontradas.`;
                         status.className = 'folder-pick-status ok';
+                        if(!fromCovers) {
+                            broadcastSongCategoryBoard(cats, '📁 Adivina la canción', this.currentCat);
+                            this.loadCovers();
+                        }
                     } else {
                         document.getElementById('cancionLocalCategoryCards').innerHTML = '';
                         btnStart.disabled = true;
                     }
                 },
+                async loadCovers() {
+                    if(this._coverFolder !== LocalMusicLibrary.folderName) {
+                        Object.keys(songCoverCache).forEach(k => delete songCoverCache[k]);
+                        this._coverFolder = LocalMusicLibrary.folderName;
+                    }
+                    const token = this._coverToken = (this._coverToken || 0) + 1;
+                    const cats = Object.keys(LocalMusicLibrary.categories);
+                    for(const cat of cats) {
+                        if(songCoverCache[cat]) continue;
+                        songCoverCache[cat] = await loadCategoryCovers(LocalMusicLibrary.categories[cat]);
+                        if(token !== this._coverToken) return;
+                        this.renderCategoryCards(true); // refresca las tarjetas del moderador a medida que llegan
+                    }
+                    const scr = document.getElementById('cancionLocalScreen');
+                    const setup = document.getElementById('cancionLocalSetupArea');
+                    if(scr && scr.classList.contains('active') && setup && setup.style.display !== 'none') {
+                        broadcastSongCategoryBoard(cats, '📁 Adivina la canción', this.currentCat); // el proyector recibe todo junto
+                    }
+                },
                 selectCategory(cat) {
                     this.currentCat = cat;
-                    document.querySelectorAll('#cancionLocalCategoryCards .category-card').forEach(el => el.classList.toggle('song-cat-selected', el.dataset.cat === cat));
+                    document.querySelectorAll('#cancionLocalCategoryCards .song-cat-card').forEach(el => el.classList.toggle('song-cat-selected', el.dataset.cat === cat));
                     document.getElementById('btnCancionLocalStart').disabled = false;
+                    broadcastSongCategoryBoard(Object.keys(LocalMusicLibrary.categories), '📁 Adivina la canción', cat);
                 },
                 async pickFolder(forceNew) {
                     const status = document.getElementById('cancionLocalFolderStatus');
@@ -6435,7 +6591,7 @@
                 },
                 selectCategory(cat) {
                     this.currentCat = cat;
-                    document.querySelectorAll('#cancionDriveCategoryCards .category-card').forEach(el => el.classList.toggle('song-cat-selected', el.dataset.cat === cat));
+                    document.querySelectorAll('#cancionDriveCategoryCards .song-cat-card').forEach(el => el.classList.toggle('song-cat-selected', el.dataset.cat === cat));
                     document.getElementById('btnCancionDriveStart').disabled = false;
                 },
                 async start() {
@@ -8666,7 +8822,7 @@
                 Presentation.broadcast('SHOW_QUESTION', { category: c, teamIndex: state.currentTurn, questionText: state.activeQ.q });
                 document.getElementById('timerControls').style.display = 'flex'; const _btr2=document.getElementById('btnTerminarRonda'); if(_btr2) _btr2.style.display='inline-flex'; document.getElementById('answerArea').style.display = 'none'; document.getElementById('modControls').style.display = 'none'; document.getElementById('reboundPanel').style.display = 'none'; document.getElementById('nextTurnArea').style.display = 'none';
                 document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById('questionScreen').classList.add('active');
-                toggleInterfaceOverlays(false); autoScrollTo('questionScreen'); playMusic('question');
+                toggleInterfaceOverlays(false); autoScrollTo('questionScreen'); playMusic('question', null, config.timeQuestion);
                 isRevealed = false;
                 // Inicializar contador de ronda si es la primera pregunta de esta categoría
                 if(state.roundStartTurn === null || state.activeCat !== c) {
